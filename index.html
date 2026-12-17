@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI全体マップ（2026-12-17 時点）</title>
+<meta name="description" content="AIニュースに出てくる名前が「どこの会社の・どの階層の・どの格のものか」を一目で分かるようにした、会社×階層の対応マップ。2026-12-17 時点のスナップショット。">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f7f9; color: #1f2937; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; line-height: 1.65; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 16px 14px 48px; }
+h1 { font-size: 1.7rem; margin: 8px 0 4px; }
+.lead { margin: 0 0 6px; color: #374151; }
+.meta { margin: 0 0 14px; color: #6b7280; font-size: .9rem; }
+.search { position: sticky; top: 0; z-index: 10; background: #f6f7f9; padding: 10px 0; }
+.search input { width: 100%; font-size: 1rem; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; }
+.count { color: #6b7280; font-size: .85rem; margin: 6px 2px 0; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 18px; }
+nav.toc a { color: #1f2937; text-decoration: none; background: #fff; border: 2px solid #cbd5e1; border-radius: 999px; padding: 3px 12px; font-size: .9rem; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; margin: 0 0 22px; }
+.card-head { color: #fff; padding: 12px 16px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.card-head h2 { margin: 0; font-size: 1.35rem; }
+.region { font-size: .85rem; opacity: .9; }
+.blurb { margin: 0; padding: 10px 16px 2px; color: #4b5563; }
+.layer { padding: 6px 16px 12px; }
+.layer-band { color: #fff; font-weight: 700; font-size: 1.12rem; margin: 14px -16px 8px; padding: 7px 16px; }
+details.layer.past { padding: 6px 16px 12px; }
+.past-summary { cursor: pointer; list-style: none; }
+.entry { padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
+.entry:last-child { border-bottom: none; }
+.entry-name { margin: 0; font-size: 1.02rem; overflow-wrap: anywhere; }
+.badge { display: inline-block; background: #eef2ff; color: #3730a3; border-radius: 999px; font-size: .75rem; font-weight: 600; padding: 1px 9px; vertical-align: middle; }
+.date { color: #9ca3af; font-size: .8rem; font-weight: 400; }
+.summary { margin: 2px 0 0; color: #374151; overflow-wrap: anywhere; }
+details.more { margin-top: 4px; }
+details.more summary { cursor: pointer; color: #2563eb; font-size: .9rem; }
+details.more p { margin: 6px 0; color: #374151; overflow-wrap: anywhere; }
+.origin-label { display: inline-block; background: #fef3c7; color: #92400e; border-radius: 4px; font-size: .75rem; font-weight: 700; padding: 0 6px; margin-right: 6px; }
+.hidden { display: none !important; }
+footer { color: #6b7280; font-size: .88rem; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>AI全体マップ</h1>
+<p class="lead">AIニュースに出てくる名前が「どこの会社の・どの階層の・どの格のものか」を一目で分かるようにした、会社×階層の対応マップです。</p>
+<p class="meta">2026-12-17 時点のスナップショット ／ 13社・139項目</p>
+</header>
+<div class="search">
+<input id="q" type="search" placeholder="名前・キーワードで絞り込む（例：Kiro、常駐、Nano Banana）" aria-label="検索">
+<p class="count" id="count"></p>
+</div>
+<nav class="toc"><a href="#openai" style="border-color:#0f766e">OpenAI</a> <a href="#anthropic" style="border-color:#b4552d">Anthropic</a> <a href="#google" style="border-color:#2563eb">Google</a> <a href="#meta" style="border-color:#3856c4">Meta</a> <a href="#xai" style="border-color:#3f3f46">xAI</a> <a href="#microsoft" style="border-color:#0284c7">Microsoft</a> <a href="#amazon" style="border-color:#b45309">Amazon / AWS</a> <a href="#alibaba" style="border-color:#ea580c">Alibaba</a> <a href="#deepseek" style="border-color:#6d28d9">DeepSeek</a> <a href="#moonshot" style="border-color:#a21caf">Moonshot AI</a> <a href="#japan" style="border-color:#64748b">日本のモデル</a> <a href="#anysphere" style="border-color:#7c3aed">Anysphere</a> <a href="#nvidia" style="border-color:#4d7c0f">NVIDIA</a></nav>
+<main id="main">
+<section class="card" id="openai">
+<header class="card-head" style="background:#0f766e"><h2>OpenAI</h2><span class="region">米国</span></header>
+<p class="blurb">GPT の会社。ChatGPT と Codex もここ</p>
+<section class="layer">
+<h3 class="layer-band" style="background:#0f766e">モデル</h3>
+<article class="entry" data-search="gpt-6.2 astra gpt 系の最上位の格。常駐エージェント dots を動かすのもこの格 astra はラテン語で「星々」。openai の格は天体系の名前で、上から astra ＞ sol ＞ terra ＞ luna 最上位">
+<h4 class="entry-name">GPT-6.2 Astra <span class="badge">最上位</span> <span class="date">2026-11-17</span></h4>
+<p class="summary">GPT 系の最上位の格。常駐エージェント dots を動かすのもこの格</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Astra はラテン語で「星々」。OpenAI の格は天体系の名前で、上から Astra ＞ Sol ＞ Terra ＞ Luna</p></details>
+</article>
+<article class="entry" data-search="gpt-6.2 sol gpt 系の主力の格。仕事の中心になる段 sol＝太陽 主力">
+<h4 class="entry-name">GPT-6.2 Sol <span class="badge">主力</span> <span class="date">2026-11-17</span></h4>
+<p class="summary">GPT 系の主力の格。仕事の中心になる段</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Sol＝太陽</p></details>
+</article>
+<article class="entry" data-search="gpt-6.1 terra 速さと賢さの中間の格 terra＝大地（公式表記は terra） 中間・高速">
+<h4 class="entry-name">GPT-6.1 Terra <span class="badge">中間・高速</span> <span class="date">2026-10-26</span></h4>
+<p class="summary">速さと賢さの中間の格</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Terra＝大地（公式表記は Terra）</p></details>
+</article>
+<article class="entry" data-search="gpt-6 luna 最速・最安の格。大量処理向き luna＝月 軽量・最安">
+<h4 class="entry-name">GPT-6 Luna <span class="badge">軽量・最安</span> <span class="date">2026-09-22</span></h4>
+<p class="summary">最速・最安の格。大量処理向き</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Luna＝月</p></details>
+</article>
+<article class="entry" data-search="gpt-6.2 cyber サイバー防衛向けに特化したgpt系モデル。審査済み利用者向けにapi・codex・bedrock経由で早期提供される">
+<h4 class="entry-name">GPT-6.2 Cyber <span class="date">2026-12-01</span></h4>
+<p class="summary">サイバー防衛向けに特化したGPT系モデル。審査済み利用者向けにAPI・Codex・Bedrock経由で早期提供される</p>
+</article>
+<article class="entry" data-search="gpt-6.3 astra gpt系最上位の新版。音声と動画を直接理解し、chatgptとcodexで提供が始まった">
+<h4 class="entry-name">GPT-6.3 Astra <span class="date">2026-12-11</span></h4>
+<p class="summary">GPT系最上位の新版。音声と動画を直接理解し、ChatGPTとCodexで提供が始まった</p>
+</article>
+</section>
+<details class="layer past"><summary class="layer-band past-summary" style="background:#0f766e">モデル（過去の世代）（タップで開く）</summary>
+<article class="entry" data-search="gpt-5.6（sol / terra / luna） 「数字＝世代、名前＝格」という新しい命名を始めた世代 sol＝太陽 ＞ terra＝大地 ＞ luna＝月 の順に格が下がる 前世代">
+<h4 class="entry-name">GPT-5.6（Sol / Terra / Luna） <span class="badge">前世代</span></h4>
+<p class="summary">「数字＝世代、名前＝格」という新しい命名を始めた世代</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Sol＝太陽 ＞ Terra＝大地 ＞ Luna＝月 の順に格が下がる</p></details>
+</article>
+<article class="entry" data-search="gpt-5 2025年の世代。じっくり考える推論モデルが標準になった転換点 旧世代">
+<h4 class="entry-name">GPT-5 <span class="badge">旧世代</span></h4>
+<p class="summary">2025年の世代。じっくり考える推論モデルが標準になった転換点</p>
+</article>
+</details>
+<section class="layer">
+<h3 class="layer-band" style="background:#0f766e">チャット</h3>
+<article class="entry" data-search="chatgpt 世界で最も使われている ai チャット。中身のモデルは gpt 系列">
+<h4 class="entry-name">ChatGPT</h4>
+<p class="summary">世界で最も使われている AI チャット。中身のモデルは GPT 系列</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#0f766e">コーディング</h3>
+<article class="entry" data-search="codex openai のコーディングエージェント。指示するとコードを書いて直してくれる">
+<h4 class="entry-name">Codex</h4>
+<p class="summary">OpenAI のコーディングエージェント。指示するとコードを書いて直してくれる</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#0f766e">常駐型エージェント</h3>
+<article class="entry" data-search="dots chatgpt の中で自分の dot がクラウド上で動き続ける常駐エージェント 各 dot が専用のコンピュータとブラウザを持ち、頼んだ仕事を裏側で進めて報告してくる。対象は chatgpt pro など。 dot＝点。自分の分身が点のように置かれるイメージ">
+<h4 class="entry-name">dots <span class="date">2026-09-29</span></h4>
+<p class="summary">ChatGPT の中で自分の dot がクラウド上で動き続ける常駐エージェント</p>
+<details class="more"><summary>くわしく</summary><p>各 dot が専用のコンピュータとブラウザを持ち、頼んだ仕事を裏側で進めて報告してくる。対象は ChatGPT Pro など。</p><p class="origin"><span class="origin-label">由来</span>dot＝点。自分の分身が点のように置かれるイメージ</p></details>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#0f766e">画像・動画</h3>
+<article class="entry" data-search="gpt image chatgpt から使える画像生成。文字入りの画像が得意">
+<h4 class="entry-name">GPT Image</h4>
+<p class="summary">ChatGPT から使える画像生成。文字入りの画像が得意</p>
+</article>
+<article class="entry" data-search="sora 動画生成モデル。文章から動画を作る">
+<h4 class="entry-name">Sora</h4>
+<p class="summary">動画生成モデル。文章から動画を作る</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#0f766e">ローカルLLM（モデル）</h3>
+<article class="entry" data-search="gpt-oss openai が公開したオープンモデル。手元の pc でも動かせる oss＝オープンソースソフトウェアの略">
+<h4 class="entry-name">GPT-oss</h4>
+<p class="summary">OpenAI が公開したオープンモデル。手元の PC でも動かせる</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>oss＝オープンソースソフトウェアの略</p></details>
+</article>
+</section>
+</section>
+<section class="card" id="anthropic">
+<header class="card-head" style="background:#b4552d"><h2>Anthropic</h2><span class="region">米国</span></header>
+<p class="blurb">Claude の会社。安全性重視で知られる</p>
+<section class="layer">
+<h3 class="layer-band" style="background:#b4552d">モデル</h3>
+<article class="entry" data-search="claude mythos 5.2 fable と同じ基盤モデルの限定版。検証済みの組織のみに提供される mythos＝神話。物語の最上位に置かれた名前 最上位・限定公開">
+<h4 class="entry-name">Claude Mythos 5.2 <span class="badge">最上位・限定公開</span> <span class="date">2026-11-09</span></h4>
+<p class="summary">Fable と同じ基盤モデルの限定版。検証済みの組織のみに提供される</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Mythos＝神話。物語の最上位に置かれた名前</p></details>
+</article>
+<article class="entry" data-search="claude fable 5.2 一般公開されている最上位の格 fable＝寓話。詩の名前から物語の名前への転換点 最上位・一般公開">
+<h4 class="entry-name">Claude Fable 5.2 <span class="badge">最上位・一般公開</span> <span class="date">2026-11-09</span></h4>
+<p class="summary">一般公開されている最上位の格</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Fable＝寓話。詩の名前から物語の名前への転換点</p></details>
+</article>
+<article class="entry" data-search="claude opus 5.5 難しい推論や、長時間のエージェント作業向き opus＝大作。作曲家の「作品番号」の op. のこと 高性能">
+<h4 class="entry-name">Claude Opus 5.5 <span class="badge">高性能</span> <span class="date">2026-09-22</span></h4>
+<p class="summary">難しい推論や、長時間のエージェント作業向き</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Opus＝大作。作曲家の「作品番号」の Op. のこと</p></details>
+</article>
+<article class="entry" data-search="claude sonnet 5.5 日常の主力。速度と賢さのバランス型 sonnet＝14行の詩。中くらいの長さ＝中間の格 標準">
+<h4 class="entry-name">Claude Sonnet 5.5 <span class="badge">標準</span> <span class="date">2026-09-28</span></h4>
+<p class="summary">日常の主力。速度と賢さのバランス型</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Sonnet＝14行の詩。中くらいの長さ＝中間の格</p></details>
+</article>
+<article class="entry" data-search="claude haiku 5.5 最速・最安の格。短い作業や大量処理向き anthropic の格は文学形式の格：俳句（短い詩）→ ソネット（14行詩）→ オーパス（大作）→ フェイブル（寓話）→ ミュトス（神話）と、作品の格が上がっていく並び。 俳句＝短い詩。短さと速さの象徴 軽量">
+<h4 class="entry-name">Claude Haiku 5.5 <span class="badge">軽量</span> <span class="date">2026-10-07</span></h4>
+<p class="summary">最速・最安の格。短い作業や大量処理向き</p>
+<details class="more"><summary>くわしく</summary><p>Anthropic の格は文学形式の格：俳句（短い詩）→ ソネット（14行詩）→ オーパス（大作）→ フェイブル（寓話）→ ミュトス（神話）と、作品の格が上がっていく並び。</p><p class="origin"><span class="origin-label">由来</span>俳句＝短い詩。短さと速さの象徴</p></details>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#b4552d">チャット</h3>
+<article class="entry" data-search="claude anthropic のチャットサービス。長文の読み書きと相談が得意">
+<h4 class="entry-name">Claude</h4>
+<p class="summary">Anthropic のチャットサービス。長文の読み書きと相談が得意</p>
+</article>
+<article class="entry" data-search="claude explore claudeで同僚が作った成果物を見つけて自分の版に作り替えられる共有ページ">
+<h4 class="entry-name">Claude Explore <span class="date">2026-12-09</span></h4>
+<p class="summary">Claudeで同僚が作った成果物を見つけて自分の版に作り替えられる共有ページ</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#b4552d">コーディング</h3>
+<article class="entry" data-search="claude code ターミナルで動くコーディングエージェント。ファイルを読んで書き換えてくれる">
+<h4 class="entry-name">Claude Code</h4>
+<p class="summary">ターミナルで動くコーディングエージェント。ファイルを読んで書き換えてくれる</p>
+</article>
+<article class="entry" data-search="claude ship prのレビュー・修正・承認まで担うエージェント群。チームのルール内で自動承認もできるベータ機能">
+<h4 class="entry-name">Claude Ship <span class="date">2026-11-23</span></h4>
+<p class="summary">PRのレビュー・修正・承認まで担うエージェント群。チームのルール内で自動承認もできるベータ機能</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#b4552d">常駐型エージェント</h3>
+<article class="entry" data-search="claude duet 毎朝のまとめと先回り通知をくれる常駐エージェント。専門職・小規模事業者向け 数時間おきに連携アプリを確認し、用件があれば知らせてくる。送信や支払いなど取り返しのつかない操作の前には必ず承認を求める。現在は米国のみ。 duet＝二重奏。自分と ai の二人三脚のイメージ">
+<h4 class="entry-name">Claude Duet <span class="date">2026-10-21</span></h4>
+<p class="summary">毎朝のまとめと先回り通知をくれる常駐エージェント。専門職・小規模事業者向け</p>
+<details class="more"><summary>くわしく</summary><p>数時間おきに連携アプリを確認し、用件があれば知らせてくる。送信や支払いなど取り返しのつかない操作の前には必ず承認を求める。現在は米国のみ。</p><p class="origin"><span class="origin-label">由来</span>Duet＝二重奏。自分と AI の二人三脚のイメージ</p></details>
+</article>
+<article class="entry" data-search="claude managed agents for amazon bedrock anthropicのマネージドエージェント基盤をaws上で動かせるようにしたプレビュー提供">
+<h4 class="entry-name">Claude Managed Agents for Amazon Bedrock <span class="date">2026-12-01</span></h4>
+<p class="summary">Anthropicのマネージドエージェント基盤をAWS上で動かせるようにしたプレビュー提供</p>
+</article>
+</section>
+</section>
+<section class="card" id="google">
+<header class="card-head" style="background:#2563eb"><h2>Google</h2><span class="region">米国</span></header>
+<p class="blurb">Gemini と Gemma。自前の AI チップ TPU も持つ</p>
+<section class="layer">
+<h3 class="layer-band" style="background:#2563eb">モデル</h3>
+<article class="entry" data-search="gemini 4 neon gemini 4 の最新・最上位。コーディングエージェントや複雑な作業が最も得意 gemini 4 の4つの名前はすべて元素名（neon／carbon／argon／hydrogen）。openai や anthropic のような「軽い→重い」の階段ではなく、得意分野の違いで分かれているので、格の順番としては読まないこと。 gemini＝双子座。gemini 4 の名前は元素名で、役割の違いを表す 最新・最強">
+<h4 class="entry-name">Gemini 4 Neon <span class="badge">最新・最強</span> <span class="date">2026-11-18</span></h4>
+<p class="summary">Gemini 4 の最新・最上位。コーディングエージェントや複雑な作業が最も得意</p>
+<details class="more"><summary>くわしく</summary><p>Gemini 4 の4つの名前はすべて元素名（Neon／Carbon／Argon／Hydrogen）。OpenAI や Anthropic のような「軽い→重い」の階段ではなく、得意分野の違いで分かれているので、格の順番としては読まないこと。</p><p class="origin"><span class="origin-label">由来</span>Gemini＝双子座。Gemini 4 の名前は元素名で、役割の違いを表す</p></details>
+</article>
+<article class="entry" data-search="gemini 4 carbon 長時間じっくり考える、最も難しい推論向き carbon＝炭素（元素名） 長考・難問向き">
+<h4 class="entry-name">Gemini 4 Carbon <span class="badge">長考・難問向き</span> <span class="date">2026-11-10</span></h4>
+<p class="summary">長時間じっくり考える、最も難しい推論向き</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Carbon＝炭素（元素名）</p></details>
+</article>
+<article class="entry" data-search="gemini 4 argon gemini 4 の最初の旗艦。本番運用向けの安定版という位置づけ argon＝アルゴン（元素名） 初代旗艦・安定">
+<h4 class="entry-name">Gemini 4 Argon <span class="badge">初代旗艦・安定</span> <span class="date">2026-10-13</span></h4>
+<p class="summary">Gemini 4 の最初の旗艦。本番運用向けの安定版という位置づけ</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Argon＝アルゴン（元素名）</p></details>
+</article>
+<article class="entry" data-search="gemini 4 hydrogen 最速・最安の格。無料の api 枠でも使える hydrogen＝水素（元素名） 最速・最安">
+<h4 class="entry-name">Gemini 4 Hydrogen <span class="badge">最速・最安</span> <span class="date">2026-11-12</span></h4>
+<p class="summary">最速・最安の格。無料の API 枠でも使える</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Hydrogen＝水素（元素名）</p></details>
+</article>
+<article class="entry" data-search="gemini 4 live / live translate 音声会話用と70言語超のリアルタイム音声翻訳用という、役割で分かれたgemini 4の音声モデル2種">
+<h4 class="entry-name">Gemini 4 Live / Live Translate <span class="date">2026-12-02</span></h4>
+<p class="summary">音声会話用と70言語超のリアルタイム音声翻訳用という、役割で分かれたGemini 4の音声モデル2種</p>
+</article>
+<article class="entry" data-search="gemini transcribe 1 / transcribe live 1 録音用とリアルタイム用に分かれたgoogleの音声文字起こしモデル。最大8時間の音声や93言語に対応する">
+<h4 class="entry-name">Gemini Transcribe 1 / Transcribe Live 1 <span class="date">2026-12-10</span></h4>
+<p class="summary">録音用とリアルタイム用に分かれたGoogleの音声文字起こしモデル。最大8時間の音声や93言語に対応する</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#2563eb">チャット</h3>
+<article class="entry" data-search="gemini（アプリ） google のチャットサービス。旧称 bard。google の各サービスと連携">
+<h4 class="entry-name">Gemini（アプリ）</h4>
+<p class="summary">Google のチャットサービス。旧称 Bard。Google の各サービスと連携</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#2563eb">コーディング</h3>
+<article class="entry" data-search="jules google の非同期コーディングエージェント（実在）。ただし2026年12月31日で終了予定で、現在の主力は antigravity 2024年12月に google labs で発表、2025年5月公開ベータ、8月に正式版。github リポジトリをクラウド vm に複製し、タスクを裏で進めて pr を作る。2026年10月29日に終了が告知され、11月11日以降は読み取り専用、12月31日に終了。移行先は antigravity。">
+<h4 class="entry-name">Jules</h4>
+<p class="summary">Google の非同期コーディングエージェント（実在）。ただし2026年12月31日で終了予定で、現在の主力は Antigravity</p>
+<details class="more"><summary>くわしく</summary><p>2024年12月に Google Labs で発表、2025年5月公開ベータ、8月に正式版。GitHub リポジトリをクラウド VM に複製し、タスクを裏で進めて PR を作る。2026年10月29日に終了が告知され、11月11日以降は読み取り専用、12月31日に終了。移行先は Antigravity。</p></details>
+</article>
+<article class="entry" data-search="gemini code assist エディタの中で補完や相談に乗る開発支援">
+<h4 class="entry-name">Gemini Code Assist</h4>
+<p class="summary">エディタの中で補完や相談に乗る開発支援</p>
+</article>
+<article class="entry" data-search="antigravity google の現在の主力コーディング基盤。エージェントが手元のコードを書き・直し・確かめる開発環境（ide／デスクトップ／cli） 2025年11月18日に gemini 3 と同時発表。2026年5月に 2.0 となり、複数エージェントを並行で動かすデスクトップアプリ＋cli＋sdk の基盤になった。今の google のコーディングといえばまずこれ。jules の移行先としても挙げられている。">
+<h4 class="entry-name">Antigravity <span class="date">2025-11-18</span></h4>
+<p class="summary">Google の現在の主力コーディング基盤。エージェントが手元のコードを書き・直し・確かめる開発環境（IDE／デスクトップ／CLI）</p>
+<details class="more"><summary>くわしく</summary><p>2025年11月18日に Gemini 3 と同時発表。2026年5月に 2.0 となり、複数エージェントを並行で動かすデスクトップアプリ＋CLI＋SDK の基盤になった。今の Google のコーディングといえばまずこれ。Jules の移行先としても挙げられている。</p></details>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#2563eb">常駐型エージェント</h3>
+<article class="entry" data-search="gemini spark gemini アプリの中で先回りして動く常駐エージェント google ai の有料プランに含まれる。お金を使う・メールを送る前に確認を求める設計。">
+<h4 class="entry-name">Gemini Spark</h4>
+<p class="summary">Gemini アプリの中で先回りして動く常駐エージェント</p>
+<details class="more"><summary>くわしく</summary><p>Google AI の有料プランに含まれる。お金を使う・メールを送る前に確認を求める設計。</p></details>
+</article>
+<article class="entry" data-search="gemini tasks geminiアプリのタスク実行モードが日本を含む6か国で無料化。予約や買い物などを代行する常駐エージェント化が進む">
+<h4 class="entry-name">Gemini Tasks <span class="date">2026-11-17</span></h4>
+<p class="summary">Geminiアプリのタスク実行モードが日本を含む6か国で無料化。予約や買い物などを代行する常駐エージェント化が進む</p>
+</article>
+<article class="entry" data-search="minis（gemini agent） gemini agentの中で定型業務を担う専門エージェント。チーム用は専用の職場アカウントとメールアドレスを持つ">
+<h4 class="entry-name">minis（Gemini agent） <span class="date">2026-12-09</span></h4>
+<p class="summary">Gemini agentの中で定型業務を担う専門エージェント。チーム用は専用の職場アカウントとメールアドレスを持つ</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#2563eb">画像・動画</h3>
+<article class="entry" data-search="imagen google の画像生成モデルの旧世代の名前。今の主流は nano banana 系 imagen の名前で語られることは減り、gemini アプリの画像生成は nano banana（2／2.1／pro）が表の顔になっている。">
+<h4 class="entry-name">Imagen</h4>
+<p class="summary">Google の画像生成モデルの旧世代の名前。今の主流は Nano Banana 系</p>
+<details class="more"><summary>くわしく</summary><p>Imagen の名前で語られることは減り、Gemini アプリの画像生成は Nano Banana（2／2.1／Pro）が表の顔になっている。</p></details>
+</article>
+<article class="entry" data-search="veo google の動画生成モデル">
+<h4 class="entry-name">Veo</h4>
+<p class="summary">Google の動画生成モデル</p>
+</article>
+<article class="entry" data-search="nano banana（2 / 2.1 / pro） google の画像生成・編集の看板ブランド。gemini アプリの画像生成はこれ。無料は nano banana 2、有料プランや api の現行は 2.1、高品質版が pro 正式名との対応：nano banana 2＝gemini 3.1 flash image（2026年2月）、nano banana 2.1＝2026年10月6日に正式版となった現行の更新版、nano banana pro＝gemini 3 pro image（文字の描画や構図が強い高品質版）、ほかに最速・最安の 2 lite。画像編集とキャラクターの一貫性で大流行した。imagen は前世代の名前で、今の表の顔は nano banana 系。 元は評価サイト lmarena に匿名で出すためのコードネーム。提案した pm のあだ名「ナイナ・バナナ」と「ナノ」を組み合わせたもので、深夜に決まった仮の名前がバズって正式ブランドになった">
+<h4 class="entry-name">Nano Banana（2 / 2.1 / Pro） <span class="date">2026-10-06</span></h4>
+<p class="summary">Google の画像生成・編集の看板ブランド。Gemini アプリの画像生成はこれ。無料は Nano Banana 2、有料プランや API の現行は 2.1、高品質版が Pro</p>
+<details class="more"><summary>くわしく</summary><p>正式名との対応：Nano Banana 2＝Gemini 3.1 Flash Image（2026年2月）、Nano Banana 2.1＝2026年10月6日に正式版となった現行の更新版、Nano Banana Pro＝Gemini 3 Pro Image（文字の描画や構図が強い高品質版）、ほかに最速・最安の 2 Lite。画像編集とキャラクターの一貫性で大流行した。Imagen は前世代の名前で、今の表の顔は Nano Banana 系。</p><p class="origin"><span class="origin-label">由来</span>元は評価サイト LMArena に匿名で出すためのコードネーム。提案した PM のあだ名「ナイナ・バナナ」と「ナノ」を組み合わせたもので、深夜に決まった仮の名前がバズって正式ブランドになった</p></details>
+</article>
+<article class="entry" data-search="nano banana 3 googleの画像生成・編集の新世代。物体の切り分け、レイヤー分割、透明背景、8k拡大に対応">
+<h4 class="entry-name">Nano Banana 3 <span class="date">2026-12-08</span></h4>
+<p class="summary">Googleの画像生成・編集の新世代。物体の切り分け、レイヤー分割、透明背景、8K拡大に対応</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#2563eb">ローカルLLM（モデル）</h3>
+<article class="entry" data-search="gemma gemini の技術を軽くして公開したオープンモデル。手元の pc でも動く gemma はラテン語で「宝石」。gemini（双子座）と対になる名前">
+<h4 class="entry-name">Gemma</h4>
+<p class="summary">Gemini の技術を軽くして公開したオープンモデル。手元の PC でも動く</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Gemma はラテン語で「宝石」。Gemini（双子座）と対になる名前</p></details>
+</article>
+<article class="entry" data-search="embeddinggemma 2 テキスト・画像・音声・動画を同じ埋め込み空間で扱える軽量オープンモデル。端末上でのマルチモーダル検索向け">
+<h4 class="entry-name">EmbeddingGemma 2 <span class="date">2026-11-17</span></h4>
+<p class="summary">テキスト・画像・音声・動画を同じ埋め込み空間で扱える軽量オープンモデル。端末上でのマルチモーダル検索向け</p>
+</article>
+<article class="entry" data-search="medgemma 2 gemma 4基盤の医療開発者向けオープンモデル。電子カルテ参照などのツール呼び出しに対応し、小型版はスマホでもオフライン動作する">
+<h4 class="entry-name">MedGemma 2 <span class="date">2026-12-03</span></h4>
+<p class="summary">Gemma 4基盤の医療開発者向けオープンモデル。電子カルテ参照などのツール呼び出しに対応し、小型版はスマホでもオフライン動作する</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#2563eb">ハードウェア</h3>
+<article class="entry" data-search="tpu google 自前の ai 専用チップ。gemini の学習と推論はこれで回っている tensor processing unit の略。nvidia の gpu への対抗軸">
+<h4 class="entry-name">TPU</h4>
+<p class="summary">Google 自前の AI 専用チップ。Gemini の学習と推論はこれで回っている</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Tensor Processing Unit の略。NVIDIA の GPU への対抗軸</p></details>
+</article>
+</section>
+</section>
+<section class="card" id="meta">
+<header class="card-head" style="background:#3856c4"><h2>Meta</h2><span class="region">米国</span></header>
+<p class="blurb">Muse と Llama。Facebook / Instagram の会社</p>
+<section class="layer">
+<h3 class="layer-band" style="background:#3856c4">モデル</h3>
+<article class="entry" data-search="muse wonder muse ファミリーの最上位（プレビュー）。難しい長時間のコーディング向け 最上位・プレビュー">
+<h4 class="entry-name">Muse Wonder <span class="badge">最上位・プレビュー</span></h4>
+<p class="summary">Muse ファミリーの最上位（プレビュー）。難しい長時間のコーディング向け</p>
+</article>
+<article class="entry" data-search="muse spark meta の現行主力モデル。常駐エージェント muse を動かす頭脳 版は 1.1 → 1.2 → 1.3 と進んだ（1.3 は 2026年9月）。2026年10月には重みを公開した muse spark open も出ている。 muse＝芸術と学問の女神ミューズ。モデル名と、エージェントの muse は同名でも別階層 主力">
+<h4 class="entry-name">Muse Spark <span class="badge">主力</span> <span class="date">2026-04-08</span></h4>
+<p class="summary">Meta の現行主力モデル。常駐エージェント Muse を動かす頭脳</p>
+<details class="more"><summary>くわしく</summary><p>版は 1.1 → 1.2 → 1.3 と進んだ（1.3 は 2026年9月）。2026年10月には重みを公開した Muse Spark Open も出ている。</p><p class="origin"><span class="origin-label">由来</span>Muse＝芸術と学問の女神ミューズ。モデル名と、エージェントの Muse は同名でも別階層</p></details>
+</article>
+<article class="entry" data-search="muse ember muse ファミリーの最小・最安の格。大量の細かい作業やサブエージェント用 2026年11月9日発表。wonder（最上位）＞ spark（主力）＞ ember（軽量）という3段の格。地図の初版で抜けていたため監査で追加。 軽量">
+<h4 class="entry-name">Muse Ember <span class="badge">軽量</span> <span class="date">2026-11-09</span></h4>
+<p class="summary">Muse ファミリーの最小・最安の格。大量の細かい作業やサブエージェント用</p>
+<details class="more"><summary>くわしく</summary><p>2026年11月9日発表。Wonder（最上位）＞ Spark（主力）＞ Ember（軽量）という3段の格。地図の初版で抜けていたため監査で追加。</p></details>
+</article>
+<article class="entry" data-search="muse ember 1.1 museファミリー軽量格の新版。エージェントやコーディングの小作業を前版の約半分のタスクコストで担う">
+<h4 class="entry-name">Muse Ember 1.1 <span class="date">2026-12-08</span></h4>
+<p class="summary">Museファミリー軽量格の新版。エージェントやコーディングの小作業を前版の約半分のタスクコストで担う</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#3856c4">チャット</h3>
+<article class="entry" data-search="meta ai facebook / instagram / whatsapp の中で使える meta のチャット">
+<h4 class="entry-name">Meta AI</h4>
+<p class="summary">Facebook / Instagram / WhatsApp の中で使える Meta のチャット</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#3856c4">コーディング</h3>
+<article class="entry" data-search="muse code meta のターミナル型コーディングエージェント。muse 系モデルでリポジトリを編集する 2026年8月5日に muse spark 1.2 と同時発表。地図の初版で meta のコーディング層が抜けていたため監査で追加。">
+<h4 class="entry-name">Muse Code <span class="date">2026-08-05</span></h4>
+<p class="summary">Meta のターミナル型コーディングエージェント。Muse 系モデルでリポジトリを編集する</p>
+<details class="more"><summary>くわしく</summary><p>2026年8月5日に Muse Spark 1.2 と同時発表。地図の初版で Meta のコーディング層が抜けていたため監査で追加。</p></details>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#3856c4">常駐型エージェント</h3>
+<article class="entry" data-search="muse 生活の用事を代行する常駐エージェント。無料中心で、日本でも 2026年10月から使える 専用のクラウド環境（secure vm）で動き続け、買い物・予約・連絡などを進める。重要な操作の前には承認を求める。日本では 2026年10月23日に提供開始。 モデル muse spark と同名だが、こちらはサービス（エージェント）の名前。同名・別階層の代表例">
+<h4 class="entry-name">Muse <span class="date">2026-09-08</span></h4>
+<p class="summary">生活の用事を代行する常駐エージェント。無料中心で、日本でも 2026年10月から使える</p>
+<details class="more"><summary>くわしく</summary><p>専用のクラウド環境（Secure VM）で動き続け、買い物・予約・連絡などを進める。重要な操作の前には承認を求める。日本では 2026年10月23日に提供開始。</p><p class="origin"><span class="origin-label">由来</span>モデル Muse Spark と同名だが、こちらはサービス（エージェント）の名前。同名・別階層の代表例</p></details>
+</article>
+<article class="entry" data-search="muse charm 常駐エージェントmuse専用の小型端末。米国で299ドルで発売され、スマホなしで音声中心に使える入口になる">
+<h4 class="entry-name">Muse Charm <span class="date">2026-12-01</span></h4>
+<p class="summary">常駐エージェントMuse専用の小型端末。米国で299ドルで発売され、スマホなしで音声中心に使える入口になる</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#3856c4">画像・動画</h3>
+<article class="entry" data-search="muse image meta の画像生成モデル。meta model api の muse ファミリーの一員 meta のメディア層が空だったため監査で追加。meta model api のモデル一覧に muse wonder／spark／ember と並んで載っている画像系モデル。">
+<h4 class="entry-name">Muse Image</h4>
+<p class="summary">Meta の画像生成モデル。Meta Model API の Muse ファミリーの一員</p>
+<details class="more"><summary>くわしく</summary><p>Meta のメディア層が空だったため監査で追加。Meta Model API のモデル一覧に Muse Wonder／Spark／Ember と並んで載っている画像系モデル。</p></details>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#3856c4">ローカルLLM（モデル）</h3>
+<article class="entry" data-search="llama meta のオープンモデル系列。世界のローカルllmの土台になった llama＝リャマ（動物）。llm とかけた名前と言われる">
+<h4 class="entry-name">Llama</h4>
+<p class="summary">Meta のオープンモデル系列。世界のローカルLLMの土台になった</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Llama＝リャマ（動物）。LLM とかけた名前と言われる</p></details>
+</article>
+<article class="entry" data-search="muse spark open muse spark の重み公開版。総パラメータ 816b と巨大で、家庭の pc では現実的でない">
+<h4 class="entry-name">Muse Spark Open <span class="date">2026-10-15</span></h4>
+<p class="summary">Muse Spark の重み公開版。総パラメータ 816B と巨大で、家庭の PC では現実的でない</p>
+</article>
+<article class="entry" data-search="muse glimmer ローカルで常時動くエージェント向けに公開された小型モデル（30b）">
+<h4 class="entry-name">Muse Glimmer <span class="date">2026-08-10</span></h4>
+<p class="summary">ローカルで常時動くエージェント向けに公開された小型モデル（30B）</p>
+</article>
+</section>
+</section>
+<section class="card" id="xai">
+<header class="card-head" style="background:#3f3f46"><h2>xAI</h2><span class="region">米国</span></header>
+<p class="blurb">Grok の会社。X（旧 Twitter）と一体で展開</p>
+<section class="layer">
+<h3 class="layer-band" style="background:#3f3f46">モデル</h3>
+<article class="entry" data-search="grok xai のモデル系列。x の投稿などリアルタイム情報に強いとされる grok は sf 小説『異星の客』の造語で「深く直感的に理解する」の意">
+<h4 class="entry-name">Grok</h4>
+<p class="summary">xAI のモデル系列。X の投稿などリアルタイム情報に強いとされる</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Grok は SF 小説『異星の客』の造語で「深く直感的に理解する」の意</p></details>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#3f3f46">チャット</h3>
+<article class="entry" data-search="grok（アプリ／x） x の中で使えるチャット。投稿と連動した回答が特徴">
+<h4 class="entry-name">Grok（アプリ／X）</h4>
+<p class="summary">X の中で使えるチャット。投稿と連動した回答が特徴</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#3f3f46">コーディング</h3>
+<article class="entry" data-search="grok build cursorが改名・統合されたコーディング製品。デスクトップエディタとターミナル型エージェントをgrokの名前に一本化した">
+<h4 class="entry-name">Grok Build <span class="date">2026-11-30</span></h4>
+<p class="summary">Cursorが改名・統合されたコーディング製品。デスクトップエディタとターミナル型エージェントをGrokの名前に一本化した</p>
+</article>
+<article class="entry" data-search="multiplayer cloud agents（grok build） 旧cursorのクラウドエージェントをチームで共同操作できる機能。slackやgithubから途中でも方向を変えられる">
+<h4 class="entry-name">Multiplayer Cloud Agents（Grok Build） <span class="date">2026-12-07</span></h4>
+<p class="summary">旧Cursorのクラウドエージェントをチームで共同操作できる機能。SlackやGitHubから途中でも方向を変えられる</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#3f3f46">常駐型エージェント</h3>
+<article class="entry" data-search="grok bot 役割ごとに複数の bot を作って分担させる、チーム型の常駐エージェント 各 bot が名前と担当を持ち、共有のクラウドコンピュータで動き続ける。">
+<h4 class="entry-name">Grok Bot <span class="date">2026-08-11</span></h4>
+<p class="summary">役割ごとに複数の Bot を作って分担させる、チーム型の常駐エージェント</p>
+<details class="more"><summary>くわしく</summary><p>各 Bot が名前と担当を持ち、共有のクラウドコンピュータで動き続ける。</p></details>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#3f3f46">画像・動画</h3>
+<article class="entry" data-search="grok imagine xai の画像・動画生成。grok アプリから使える">
+<h4 class="entry-name">Grok Imagine</h4>
+<p class="summary">xAI の画像・動画生成。Grok アプリから使える</p>
+</article>
+</section>
+</section>
+<section class="card" id="microsoft">
+<header class="card-head" style="background:#0284c7"><h2>Microsoft</h2><span class="region">米国</span></header>
+<p class="blurb">Copilot の会社。GitHub も傘下</p>
+<section class="layer">
+<h3 class="layer-band" style="background:#0284c7">モデル</h3>
+<article class="entry" data-search="mai code 2 microsoft自前のコーディングモデル新世代。軽量版flashとともにgithub copilotで提供開始">
+<h4 class="entry-name">MAI Code 2 <span class="date">2026-11-17</span></h4>
+<p class="summary">Microsoft自前のコーディングモデル新世代。軽量版FlashとともにGitHub Copilotで提供開始</p>
+</article>
+<article class="entry" data-search="microsoft decision 1.1 分類・振り分け・検証など「決めるだけ」の作業専用の小型モデル。ignite 2026で一般提供を開始した。">
+<h4 class="entry-name">Microsoft Decision 1.1 <span class="date">2026-11-17</span></h4>
+<p class="summary">分類・振り分け・検証など「決めるだけ」の作業専用の小型モデル。Ignite 2026で一般提供を開始した。</p>
+</article>
+<article class="entry" data-search="mai code 2 flash mai code 2の軽量・低コスト版。コード説明や小さな修正向きで、copilot freeを含む全プランで使える。">
+<h4 class="entry-name">MAI Code 2 Flash <span class="date">2026-11-17</span></h4>
+<p class="summary">MAI Code 2の軽量・低コスト版。コード説明や小さな修正向きで、Copilot Freeを含む全プランで使える。</p>
+</article>
+<article class="entry" data-search="mai code 2.1 microsoft自前のコーディングモデル新版。github copilotとfoundryへの提供が予告された">
+<h4 class="entry-name">MAI Code 2.1 <span class="date">2026-12-10</span></h4>
+<p class="summary">Microsoft自前のコーディングモデル新版。GitHub CopilotとFoundryへの提供が予告された</p>
+</article>
+<article class="entry" data-search="mai transcribe 2.5 microsoft自前の音声文字起こしモデル新版。65言語対応で専門用語を最大1万件まで指定できる">
+<h4 class="entry-name">MAI Transcribe 2.5 <span class="date">2026-12-03</span></h4>
+<p class="summary">Microsoft自前の音声文字起こしモデル新版。65言語対応で専門用語を最大1万件まで指定できる</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#0284c7">チャット</h3>
+<article class="entry" data-search="microsoft copilot windows や office に組み込まれた microsoft のチャット／助手">
+<h4 class="entry-name">Microsoft Copilot</h4>
+<p class="summary">Windows や Office に組み込まれた Microsoft のチャット／助手</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#0284c7">コーディング</h3>
+<article class="entry" data-search="github copilot エディタの中でコードを補完・生成する、元祖 ai ペアプログラマ copilot＝副操縦士。横で支える相棒、という位置づけの名前">
+<h4 class="entry-name">GitHub Copilot</h4>
+<p class="summary">エディタの中でコードを補完・生成する、元祖 AI ペアプログラマ</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>Copilot＝副操縦士。横で支える相棒、という位置づけの名前</p></details>
+</article>
+<article class="entry" data-search="microsoft copilot sdk 2.0 旧github copilot sdkの改名・新版。共有ランタイムで複数のエージェントセッションを継続できるようにした開発基盤">
+<h4 class="entry-name">Microsoft Copilot SDK 2.0 <span class="date">2026-11-17</span></h4>
+<p class="summary">旧GitHub Copilot SDKの改名・新版。共有ランタイムで複数のエージェントセッションを継続できるようにした開発基盤</p>
+</article>
+<article class="entry" data-search="copilot fusion github copilotの複数モデル振り分け機能。作業ごとにモデルと推論の深さを自動で選ぶ">
+<h4 class="entry-name">Copilot Fusion <span class="date">2026-12-07</span></h4>
+<p class="summary">GitHub Copilotの複数モデル振り分け機能。作業ごとにモデルと推論の深さを自動で選ぶ</p>
+</article>
+<article class="entry" data-search="programmatic tool calling（copilot） github copilotが短いプログラムを書いて複数のツール呼び出しをまとめて実行する機能。往復を減らせる">
+<h4 class="entry-name">programmatic tool calling（Copilot） <span class="date">2026-12-10</span></h4>
+<p class="summary">GitHub Copilotが短いプログラムを書いて複数のツール呼び出しをまとめて実行する機能。往復を減らせる</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#0284c7">常駐型エージェント</h3>
+<article class="entry" data-search="copilot autopilot microsoft 365の中で自分のidと記憶を持ち、頼んだ仕事を24時間進め続ける常駐エージェント。frontier向けに提供開始">
+<h4 class="entry-name">Copilot Autopilot <span class="date">2026-11-17</span></h4>
+<p class="summary">Microsoft 365の中で自分のIDと記憶を持ち、頼んだ仕事を24時間進め続ける常駐エージェント。Frontier向けに提供開始</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#0284c7">ローカルLLM（モデル）</h3>
+<article class="entry" data-search="phi microsoft の小型モデル系列。端末の上で動かす用途を意識した設計 名前はギリシャ文字 φ（ファイ）">
+<h4 class="entry-name">Phi</h4>
+<p class="summary">Microsoft の小型モデル系列。端末の上で動かす用途を意識した設計</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>名前はギリシャ文字 Φ（ファイ）</p></details>
+</article>
+</section>
+</section>
+<section class="card" id="amazon">
+<header class="card-head" style="background:#b45309"><h2>Amazon / AWS</h2><span class="region">米国</span></header>
+<p class="blurb">クラウド最大手 AWS の会社。今の主役は開発環境 Kiro</p>
+<section class="layer">
+<h3 class="layer-band" style="background:#b45309">モデル</h3>
+<article class="entry" data-search="amazon nova amazon 自社モデル系。現行の主力は nova 2 lite（bedrock 経由のみ） nova 2 lite は2025年12月に ga。テキスト・画像・動画入力に対応し、amazon bedrock 経由でのみ提供される。音声は nova 2.5 sonic（2026年10月）。nova 2 pro / omni はプレビューのまま。">
+<h4 class="entry-name">Amazon Nova</h4>
+<p class="summary">Amazon 自社モデル系。現行の主力は Nova 2 Lite（Bedrock 経由のみ）</p>
+<details class="more"><summary>くわしく</summary><p>Nova 2 Lite は2025年12月に GA。テキスト・画像・動画入力に対応し、Amazon Bedrock 経由でのみ提供される。音声は Nova 2.5 Sonic（2026年10月）。Nova 2 Pro / Omni はプレビューのまま。</p></details>
+</article>
+<article class="entry" data-search="amazon bedrock 各社のモデルを1つの api で呼べる aws の土台サービス（モデルそのものではない） claude や nova など各社のモデルをそろえた「置き場所」。kiro の文脈では「なぜ aws の道具の中で他社モデルが選べるのか」の背景にあたる。">
+<h4 class="entry-name">Amazon Bedrock</h4>
+<p class="summary">各社のモデルを1つの API で呼べる AWS の土台サービス（モデルそのものではない）</p>
+<details class="more"><summary>くわしく</summary><p>Claude や Nova など各社のモデルをそろえた「置き場所」。Kiro の文脈では「なぜ AWS の道具の中で他社モデルが選べるのか」の背景にあたる。</p></details>
+</article>
+</section>
+<details class="layer past"><summary class="layer-band past-summary" style="background:#b45309">モデル（過去の世代）（タップで開く）</summary>
+<article class="entry" data-search="nova 初代（micro / lite / pro） amazon 自社モデルの初代世代。premier / canvas / reel は2026年9月に終了済み 旧世代">
+<h4 class="entry-name">Nova 初代（Micro / Lite / Pro） <span class="badge">旧世代</span></h4>
+<p class="summary">Amazon 自社モデルの初代世代。Premier / Canvas / Reel は2026年9月に終了済み</p>
+</article>
+</details>
+<section class="layer">
+<h3 class="layer-band" style="background:#b45309">コーディング</h3>
+<article class="entry" data-search="kiro aws のエージェント型開発環境。コードの前に「スペック（要件・設計・タスク）」を作って承認してから実装させるのが特徴 2025年7月プレビュー、2025年11月17日に ide と cli が一般提供（ga）。code oss（vs code の基盤）ベースの独立アプリで、vs code 拡張ではない（初回起動時に vs code の設定・テーマ・拡張を取り込める）。aws アカウント不要で、github / google / aws builder id でログインして始められる。バージョン目安は ide 1.4 / cli 3.1（2026年11月時点）。中で使えるモデルは複数社のもので、auto（自動選択）のほか claude opus 5.5 / sonnet 5.5 / haiku 5.5、gpt-5.6 sol、オープンウェイト系（qwen3 coder next、deepseek、glm-5 など）から選べ、モデルごとにクレジット消費倍率が違う。料金はクレジット制：free 月50クレジット（claude sonnet 4.5 とオープンウェイトのみ）/ pro $20・1,000 / pro+ $40・2,000 / pro max $100・5,000 / power $200・10,000、追加クレジットは $0.04/個。チームは1席 $20 で席数分を共有プール、enterprise は aws 経由の一元請求・sso 対応。">
+<h4 class="entry-name">Kiro <span class="date">2025-11-17</span></h4>
+<p class="summary">AWS のエージェント型開発環境。コードの前に「スペック（要件・設計・タスク）」を作って承認してから実装させるのが特徴</p>
+<details class="more"><summary>くわしく</summary><p>2025年7月プレビュー、2025年11月17日に IDE と CLI が一般提供（GA）。Code OSS（VS Code の基盤）ベースの独立アプリで、VS Code 拡張ではない（初回起動時に VS Code の設定・テーマ・拡張を取り込める）。AWS アカウント不要で、GitHub / Google / AWS Builder ID でログインして始められる。バージョン目安は IDE 1.4 / CLI 3.1（2026年11月時点）。中で使えるモデルは複数社のもので、Auto（自動選択）のほか Claude Opus 5.5 / Sonnet 5.5 / Haiku 5.5、GPT-5.6 Sol、オープンウェイト系（Qwen3 Coder Next、DeepSeek、GLM-5 など）から選べ、モデルごとにクレジット消費倍率が違う。料金はクレジット制：Free 月50クレジット（Claude Sonnet 4.5 とオープンウェイトのみ）/ Pro $20・1,000 / Pro+ $40・2,000 / Pro Max $100・5,000 / Power $200・10,000、追加クレジットは $0.04/個。チームは1席 $20 で席数分を共有プール、Enterprise は AWS 経由の一元請求・SSO 対応。</p></details>
+</article>
+<article class="entry" data-search="kiro の形態（ide / cli / web / モバイル / crew） 同じ .kiro 設定を共有する5つの入口。ide が本体で、cli・web・モバイル・crew が兄弟 ide＝デスクトップ本体。cli＝ターミナル版で ci でも動く（前身は amazon q developer cli で、2025年11月に kiro cli がその次版になった）。web＝app.kiro.dev のクラウドサンドボックスで実行（pro 以上）。モバイル＝セッションの進捗確認用。crew は常駐型の別項目。">
+<h4 class="entry-name">Kiro の形態（IDE / CLI / Web / モバイル / Crew）</h4>
+<p class="summary">同じ .kiro 設定を共有する5つの入口。IDE が本体で、CLI・Web・モバイル・Crew が兄弟</p>
+<details class="more"><summary>くわしく</summary><p>IDE＝デスクトップ本体。CLI＝ターミナル版で CI でも動く（前身は Amazon Q Developer CLI で、2025年11月に Kiro CLI がその次版になった）。Web＝app.kiro.dev のクラウドサンドボックスで実行（Pro 以上）。モバイル＝セッションの進捗確認用。Crew は常駐型の別項目。</p></details>
+</article>
+<article class="entry" data-search="amazon q developer（前身・終了へ） kiro の前身の aws 製コーディング支援。kiro への移行が進み、旧世代として終了へ ide プラグインと有料サブスクリプションは2027年4月30日にサポート終了（2026年4月30日発表、新規申込は2026年5月15日で停止済み）。移行先が kiro。ただし aws マネジメントコンソール内や slack / teams の q developer は終了対象ではない。ニュースで q の名前を見たら「kiro へ移行中の旧世代」と読む。 前身・終了予定">
+<h4 class="entry-name">Amazon Q Developer（前身・終了へ） <span class="badge">前身・終了予定</span></h4>
+<p class="summary">Kiro の前身の AWS 製コーディング支援。Kiro への移行が進み、旧世代として終了へ</p>
+<details class="more"><summary>くわしく</summary><p>IDE プラグインと有料サブスクリプションは2027年4月30日にサポート終了（2026年4月30日発表、新規申込は2026年5月15日で停止済み）。移行先が Kiro。ただし AWS マネジメントコンソール内や Slack / Teams の Q Developer は終了対象ではない。ニュースで Q の名前を見たら「Kiro へ移行中の旧世代」と読む。</p></details>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#b45309">常駐型エージェント</h3>
+<article class="entry" data-search="kiro crew 開発チーム向けに、複数のエージェントを24時間働かせ続ける自律実行の基盤 2026年8月にオープンソース（apache-2.0）で公開。元は amazon 社内ツール「meshclaw」で、半年で社内 39,000 人が利用した実績から公開された。kiro cli を土台に、複数のエージェントをセッションを越えて働かせ続け、記憶の保持、定期実行、承認フロー、監査ログ、slack / telegram / discord からの操作ができる。このマップの常駐型エージェント（muse、dots など）が「個人の生活用」なのに対し、crew は「開発チームの仕事用」という違いがある。">
+<h4 class="entry-name">Kiro Crew</h4>
+<p class="summary">開発チーム向けに、複数のエージェントを24時間働かせ続ける自律実行の基盤</p>
+<details class="more"><summary>くわしく</summary><p>2026年8月にオープンソース（Apache-2.0）で公開。元は Amazon 社内ツール「MeshClaw」で、半年で社内 39,000 人が利用した実績から公開された。Kiro CLI を土台に、複数のエージェントをセッションを越えて働かせ続け、記憶の保持、定期実行、承認フロー、監査ログ、Slack / Telegram / Discord からの操作ができる。このマップの常駐型エージェント（Muse、dots など）が「個人の生活用」なのに対し、Crew は「開発チームの仕事用」という違いがある。</p></details>
+</article>
+<article class="entry" data-search="shared kiro crew kiro crewをチームで共有し、記憶・スキル・スケジュールを共通化する開発チーム向け常駐エージェント基盤">
+<h4 class="entry-name">Shared Kiro Crew <span class="date">2026-11-30</span></h4>
+<p class="summary">Kiro Crewをチームで共有し、記憶・スキル・スケジュールを共通化する開発チーム向け常駐エージェント基盤</p>
+</article>
+<article class="entry" data-search="aws ops agent aws devops agentの後継。障害対応に加え変更リスクやコスト面の専門支援を担う">
+<h4 class="entry-name">AWS Ops Agent <span class="date">2026-12-02</span></h4>
+<p class="summary">AWS DevOps Agentの後継。障害対応に加え変更リスクやコスト面の専門支援を担う</p>
+</article>
+<article class="entry" data-search="quick docs / quick sheets / quick slides aws quick内の文書・表計算・スライドアプリ。人とエージェントが同じファイルを共同編集する前提で作られた">
+<h4 class="entry-name">Quick Docs / Quick Sheets / Quick Slides <span class="date">2026-11-30</span></h4>
+<p class="summary">AWS Quick内の文書・表計算・スライドアプリ。人とエージェントが同じファイルを共同編集する前提で作られた</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#b45309">ローカルLLM（モデル）</h3>
+<article class="entry" data-search="amazon ergo コーディングエージェント向けのamazon初のフロンティア級オープンウェイトモデル。bedrockでも提供される">
+<h4 class="entry-name">Amazon Ergo <span class="date">2026-12-01</span></h4>
+<p class="summary">コーディングエージェント向けのAmazon初のフロンティア級オープンウェイトモデル。Bedrockでも提供される</p>
+</article>
+<article class="entry" data-search="chronos-3 自然言語のメモで予測を調整できるamazonの時系列予測モデル。5サイズがapache 2.0で公開された">
+<h4 class="entry-name">Chronos-3 <span class="date">2026-12-04</span></h4>
+<p class="summary">自然言語のメモで予測を調整できるAmazonの時系列予測モデル。5サイズがApache 2.0で公開された</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#b45309">ハードウェア</h3>
+<article class="entry" data-search="trainium3sr trainium3とsram搭載チップを組み合わせ、応答生成を高速化するawsの推論向け仕組み">
+<h4 class="entry-name">Trainium3SR <span class="date">2026-12-01</span></h4>
+<p class="summary">Trainium3とSRAM搭載チップを組み合わせ、応答生成を高速化するAWSの推論向け仕組み</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#b45309">用語</h3>
+<article class="entry" data-search="スペック（spec） kiro の中心概念。作る前に要件・設計・タスクを文書に決めて残し、それに沿って実装させる進め方（スペック駆動開発） 1機能ごとに .kiro/specs/&lt;機能名&gt;/ に3ファイルを作る：requirements.md（ユーザーストーリーと受け入れ基準。受け入れ基準は ears 記法「when [条件] the system shall [動作]」で書かれる）、design.md（構成・シーケンス図・データの流れ・テスト方針）、tasks.md（実装タスク一覧。依存のないタスクは wave として並列実行される）。進め方には default（旧 vibe、直接書かせる）/ spec（段階ごとに承認）/ quick spec（承認なし）/ bug fix / plan の組み込みワークフローがある（ide 1.0 で vibe/spec の二択 ui は廃止）。「作る前に決めて文書に残す」ことが売りで、チャットでその場で書かせる cursor や claude code との最大の違い。">
+<h4 class="entry-name">スペック（Spec）</h4>
+<p class="summary">Kiro の中心概念。作る前に要件・設計・タスクを文書に決めて残し、それに沿って実装させる進め方（スペック駆動開発）</p>
+<details class="more"><summary>くわしく</summary><p>1機能ごとに .kiro/specs/&lt;機能名&gt;/ に3ファイルを作る：requirements.md（ユーザーストーリーと受け入れ基準。受け入れ基準は EARS 記法「WHEN [条件] THE SYSTEM SHALL [動作]」で書かれる）、design.md（構成・シーケンス図・データの流れ・テスト方針）、tasks.md（実装タスク一覧。依存のないタスクは wave として並列実行される）。進め方には Default（旧 Vibe、直接書かせる）/ Spec（段階ごとに承認）/ Quick Spec（承認なし）/ Bug Fix / Plan の組み込みワークフローがある（IDE 1.0 で Vibe/Spec の二択 UI は廃止）。「作る前に決めて文書に残す」ことが売りで、チャットでその場で書かせる Cursor や Claude Code との最大の違い。</p></details>
+</article>
+<article class="entry" data-search="ステアリング（steering） プロジェクトの前提・規約を kiro に覚えさせる仕組み。claude code の claude.md に相当する kiro 版 .kiro/steering/ に product.md（プロダクトの目的・想定ユーザー）、tech.md（技術スタックと制約）、structure.md（フォルダ構成・命名規則）を置く。">
+<h4 class="entry-name">ステアリング（Steering）</h4>
+<p class="summary">プロジェクトの前提・規約を Kiro に覚えさせる仕組み。Claude Code の CLAUDE.md に相当する Kiro 版</p>
+<details class="more"><summary>くわしく</summary><p>.kiro/steering/ に product.md（プロダクトの目的・想定ユーザー）、tech.md（技術スタックと制約）、structure.md（フォルダ構成・命名規則）を置く。</p></details>
+</article>
+<article class="entry" data-search="フック（hooks）と powers フック＝イベント駆動の自動処理、powers＝mcp とステアリングをまとめた拡張パッケージの仕組み フックは .kiro/hooks/*.json に書くイベント駆動の自動処理（ファイル保存時やツール実行前後にコマンドや指示を自動実行。例：typescript 保存のたびに eslint）。powers は mcp サーバーとステアリングをひとまとめにした拡張パッケージ。エージェントに許可する操作は permissions.yaml で制御する。">
+<h4 class="entry-name">フック（Hooks）と Powers</h4>
+<p class="summary">フック＝イベント駆動の自動処理、Powers＝MCP とステアリングをまとめた拡張パッケージの仕組み</p>
+<details class="more"><summary>くわしく</summary><p>フックは .kiro/hooks/*.json に書くイベント駆動の自動処理（ファイル保存時やツール実行前後にコマンドや指示を自動実行。例：TypeScript 保存のたびに ESLint）。Powers は MCP サーバーとステアリングをひとまとめにした拡張パッケージ。エージェントに許可する操作は permissions.yaml で制御する。</p></details>
+</article>
+</section>
+</section>
+<section class="card" id="alibaba">
+<header class="card-head" style="background:#ea580c"><h2>Alibaba</h2><span class="region">中国</span></header>
+<p class="blurb">Qwen（通義千問）の会社</p>
+<section class="layer">
+<h3 class="layer-band" style="background:#ea580c">モデル</h3>
+<article class="entry" data-search="qwen（通義千問） alibaba のモデル系列。格は max（最上位）／ plus ／ turbo（高速）の系統 通義千問＝「千の問いに通じる」の意">
+<h4 class="entry-name">Qwen（通義千問）</h4>
+<p class="summary">Alibaba のモデル系列。格は Max（最上位）／ Plus ／ Turbo（高速）の系統</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>通義千問＝「千の問いに通じる」の意</p></details>
+</article>
+<article class="entry" data-search="qwen4-max alibabaの新しい旗艦モデル。2.4兆パラメータのmoeで1mトークン対応、前世代よりタスクコストを約62％削減したとされる">
+<h4 class="entry-name">Qwen4-Max <span class="date">2026-11-16</span></h4>
+<p class="summary">Alibabaの新しい旗艦モデル。2.4兆パラメータのMoEで1Mトークン対応、前世代よりタスクコストを約62％削減したとされる</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#ea580c">チャット</h3>
+<article class="entry" data-search="qwen chat alibaba のチャットサービス">
+<h4 class="entry-name">Qwen Chat</h4>
+<p class="summary">Alibaba のチャットサービス</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#ea580c">画像・動画</h3>
+<article class="entry" data-search="wan（通義万相） alibaba の画像・動画生成モデル">
+<h4 class="entry-name">Wan（通義万相）</h4>
+<p class="summary">Alibaba の画像・動画生成モデル</p>
+</article>
+<article class="entry" data-search="happywan alibabaの動画生成モデル。音声付きで最大45秒の動画を一度に生成できる">
+<h4 class="entry-name">HappyWan <span class="date">2026-12-08</span></h4>
+<p class="summary">Alibabaの動画生成モデル。音声付きで最大45秒の動画を一度に生成できる</p>
+</article>
+<article class="entry" data-search="qwen-svg 画像・動画・文字・音声を1つのsvgコードとして生成する研究システム。編集可能なコード表現が新しい">
+<h4 class="entry-name">Qwen-SVG <span class="date">2026-12-10</span></h4>
+<p class="summary">画像・動画・文字・音声を1つのSVGコードとして生成する研究システム。編集可能なコード表現が新しい</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#ea580c">ローカルLLM（モデル）</h3>
+<article class="entry" data-search="qwen オープン版 重みが公開され、ローカルllmの定番の一つ。日本語も比較的強い">
+<h4 class="entry-name">Qwen オープン版</h4>
+<p class="summary">重みが公開され、ローカルLLMの定番の一つ。日本語も比較的強い</p>
+</article>
+<article class="entry" data-search="qwen4-35b-a3b qwen4初のオープンウェイト版。文字・画像・動画対応で約100万トークンの文脈を持つ">
+<h4 class="entry-name">Qwen4-35B-A3B <span class="date">2026-12-04</span></h4>
+<p class="summary">Qwen4初のオープンウェイト版。文字・画像・動画対応で約100万トークンの文脈を持つ</p>
+</article>
+</section>
+</section>
+<section class="card" id="deepseek">
+<header class="card-head" style="background:#6d28d9"><h2>DeepSeek</h2><span class="region">中国</span></header>
+<p class="blurb">低コスト・高性能で話題になった新興勢力</p>
+<section class="layer">
+<h3 class="layer-band" style="background:#6d28d9">モデル</h3>
+<article class="entry" data-search="deepseek v 系列 汎用モデル。安さと性能のバランスで世界的に話題になった 汎用">
+<h4 class="entry-name">DeepSeek V 系列 <span class="badge">汎用</span></h4>
+<p class="summary">汎用モデル。安さと性能のバランスで世界的に話題になった</p>
+</article>
+<article class="entry" data-search="deepseek r 系列 じっくり考える、推論特化の系列 r は reasoning（推論）の r 推論特化">
+<h4 class="entry-name">DeepSeek R 系列 <span class="badge">推論特化</span></h4>
+<p class="summary">じっくり考える、推論特化の系列</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>R は Reasoning（推論）の R</p></details>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#6d28d9">チャット</h3>
+<article class="entry" data-search="deepseek チャット deepseek 公式のチャットサービス。無料で使えることで広がった">
+<h4 class="entry-name">DeepSeek チャット</h4>
+<p class="summary">DeepSeek 公式のチャットサービス。無料で使えることで広がった</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#6d28d9">ローカルLLM（モデル）</h3>
+<article class="entry" data-search="deepseek オープン版 重み公開のモデル群。小さく作り直された版も多く、ローカルの定番">
+<h4 class="entry-name">DeepSeek オープン版</h4>
+<p class="summary">重み公開のモデル群。小さく作り直された版も多く、ローカルの定番</p>
+</article>
+</section>
+</section>
+<section class="card" id="moonshot">
+<header class="card-head" style="background:#a21caf"><h2>Moonshot AI</h2><span class="region">中国</span></header>
+<p class="blurb">Kimi の会社</p>
+<section class="layer">
+<h3 class="layer-band" style="background:#a21caf">モデル</h3>
+<article class="entry" data-search="kimi moonshot ai のモデル。長い文章を一度に読むのが得意とされる 会社名 moonshot は「月を目指すような野心的な挑戦」の意">
+<h4 class="entry-name">Kimi</h4>
+<p class="summary">Moonshot AI のモデル。長い文章を一度に読むのが得意とされる</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>会社名 Moonshot は「月を目指すような野心的な挑戦」の意</p></details>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#a21caf">チャット</h3>
+<article class="entry" data-search="kimi チャット moonshot のチャットサービス。長文の読み込みで人気">
+<h4 class="entry-name">Kimi チャット</h4>
+<p class="summary">Moonshot のチャットサービス。長文の読み込みで人気</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#a21caf">常駐型エージェント</h3>
+<article class="entry" data-search="kimi work moonshotの業務向けエージェント。30以上の業務アプリ連携と作業手順の再利用に対応">
+<h4 class="entry-name">Kimi Work <span class="date">2026-12-11</span></h4>
+<p class="summary">Moonshotの業務向けエージェント。30以上の業務アプリ連携と作業手順の再利用に対応</p>
+</article>
+</section>
+</section>
+<section class="card" id="japan">
+<header class="card-head" style="background:#64748b"><h2>日本のモデル</h2><span class="region">日本</span></header>
+<p class="blurb">国内勢をまとめて置く場所</p>
+<section class="layer">
+<h3 class="layer-band" style="background:#64748b">モデル</h3>
+<article class="entry" data-search="tsuzumi ntt の国産モデル。軽量で、日本語の業務向け 名前は鼓（つづみ）から">
+<h4 class="entry-name">tsuzumi</h4>
+<p class="summary">NTT の国産モデル。軽量で、日本語の業務向け</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>名前は鼓（つづみ）から</p></details>
+</article>
+<article class="entry" data-search="plamo pfn（preferred networks）の国産モデル系列">
+<h4 class="entry-name">PLaMo</h4>
+<p class="summary">PFN（Preferred Networks）の国産モデル系列</p>
+</article>
+<article class="entry" data-search="elyza 東京発のスタートアップによる日本語モデル">
+<h4 class="entry-name">ELYZA</h4>
+<p class="summary">東京発のスタートアップによる日本語モデル</p>
+</article>
+<article class="entry" data-search="plamo 3 translate pfnの翻訳特化モデル。53言語対応の8b版が低価格apiとして提供開始された">
+<h4 class="entry-name">PLaMo 3 Translate <span class="date">2026-12-08</span></h4>
+<p class="summary">PFNの翻訳特化モデル。53言語対応の8B版が低価格APIとして提供開始された</p>
+</article>
+</section>
+</section>
+<section class="card" id="anysphere">
+<header class="card-head" style="background:#7c3aed"><h2>Anysphere</h2><span class="region">独立系</span></header>
+<p class="blurb">AI エディタ Cursor の会社</p>
+<section class="layer">
+<h3 class="layer-band" style="background:#7c3aed">コーディング</h3>
+<article class="entry" data-search="cursor（旧名。現 grok build） ai前提のコードエディタとして一時代を作ったが、2026年11月30日に grok build へ改名・統合された 運営会社 anysphere は spacex に買収された（2026年8月14日完了、株式600億ドル規模）。spacex の ai 部門（旧 xai）は 2026年11月30日に cursor アプリを grok build へ改名し、コーディング製品を grok の名前に一本化した。中身のエディタ・エージェント・他社モデル選択はそのまま継続。現行項目は xai カードの「grok build」を見よ。ニュースで cursor の名前を見たら旧名として読む。">
+<h4 class="entry-name">Cursor（旧名。現 Grok Build） <span class="date">2026-11-30</span></h4>
+<p class="summary">AI前提のコードエディタとして一時代を作ったが、2026年11月30日に Grok Build へ改名・統合された</p>
+<details class="more"><summary>くわしく</summary><p>運営会社 Anysphere は SpaceX に買収された（2026年8月14日完了、株式600億ドル規模）。SpaceX の AI 部門（旧 xAI）は 2026年11月30日に Cursor アプリを Grok Build へ改名し、コーディング製品を Grok の名前に一本化した。中身のエディタ・エージェント・他社モデル選択はそのまま継続。現行項目は xAI カードの「Grok Build」を見よ。ニュースで Cursor の名前を見たら旧名として読む。</p></details>
+</article>
+</section>
+</section>
+<section class="card" id="nvidia">
+<header class="card-head" style="background:#4d7c0f"><h2>NVIDIA</h2><span class="region">ハードウェア</span></header>
+<p class="blurb">AI 用 GPU の最大手。ハードウェア軸の中心</p>
+<section class="layer">
+<h3 class="layer-band" style="background:#4d7c0f">画像・動画</h3>
+<article class="entry" data-search="nemotron-labs-image-30b-a3b 拡散ではなく自己回帰で画像を作る30bのオープンウェイト画像生成モデル。文字の多い画像生成で高スコアをうたう">
+<h4 class="entry-name">Nemotron-Labs-Image-30B-A3B <span class="date">2026-11-26</span></h4>
+<p class="summary">拡散ではなく自己回帰で画像を作る30Bのオープンウェイト画像生成モデル。文字の多い画像生成で高スコアをうたう</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#4d7c0f">ローカルLLM（モデル）</h3>
+<article class="entry" data-search="nemotron for science オープンモデルnemotron 3.5 super vlと化学データセットなどを束ねた科学研究用エージェント基盤">
+<h4 class="entry-name">Nemotron for Science <span class="date">2026-11-16</span></h4>
+<p class="summary">オープンモデルNemotron 3.5 Super VLと化学データセットなどを束ねた科学研究用エージェント基盤</p>
+</article>
+<article class="entry" data-search="nemotron 4 super 長時間動くコーディング／業務エージェント向けオープンウェイトモデルの次世代。2027年初頭提供予定と発表された">
+<h4 class="entry-name">Nemotron 4 Super <span class="date">2026-12-01</span></h4>
+<p class="summary">長時間動くコーディング／業務エージェント向けオープンウェイトモデルの次世代。2027年初頭提供予定と発表された</p>
+</article>
+<article class="entry" data-search="nemotron 3.5 decision 分類や振り分けなど判定専用の小型オープンウェイトモデル。エージェントの高速化向け">
+<h4 class="entry-name">Nemotron 3.5 Decision <span class="date">2026-12-01</span></h4>
+<p class="summary">分類や振り分けなど判定専用の小型オープンウェイトモデル。エージェントの高速化向け</p>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#4d7c0f">ハードウェア</h3>
+<article class="entry" data-search="rubin 世代 blackwell の次の世代として発表されているアーキテクチャ 次世代">
+<h4 class="entry-name">Rubin 世代 <span class="badge">次世代</span></h4>
+<p class="summary">Blackwell の次の世代として発表されているアーキテクチャ</p>
+</article>
+<article class="entry" data-search="blackwell 世代（b200 など） 現在の主力データセンター gpu 世代 世代名は学者などの人名から取るのが nvidia の慣例（blackwell は統計学者） 現行">
+<h4 class="entry-name">Blackwell 世代（B200 など） <span class="badge">現行</span></h4>
+<p class="summary">現在の主力データセンター GPU 世代</p>
+<details class="more"><summary>くわしく</summary><p class="origin"><span class="origin-label">由来</span>世代名は学者などの人名から取るのが NVIDIA の慣例（Blackwell は統計学者）</p></details>
+</article>
+<article class="entry" data-search="hopper 世代（h100） 前の世代。ニュースで今もよく名前が出る 前世代">
+<h4 class="entry-name">Hopper 世代（H100） <span class="badge">前世代</span></h4>
+<p class="summary">前の世代。ニュースで今もよく名前が出る</p>
+</article>
+<article class="entry" data-search="cuda nvidia の gpu を使うための開発基盤。ai 開発の事実上の標準で、nvidia の強さの源泉">
+<h4 class="entry-name">CUDA</h4>
+<p class="summary">NVIDIA の GPU を使うための開発基盤。AI 開発の事実上の標準で、NVIDIA の強さの源泉</p>
+</article>
+<article class="entry" data-search="rubin hpc 科学・工学シミュレーション向けのvera rubin世代gpu。5万超のcudaコアと第7世代nvlinkを備え、2028年出荷予定">
+<h4 class="entry-name">Rubin HPC <span class="date">2026-11-16</span></h4>
+<p class="summary">科学・工学シミュレーション向けのVera Rubin世代GPU。5万超のCUDAコアと第7世代NVLinkを備え、2028年出荷予定</p>
+</article>
+<article class="entry" data-search="vera hpc rubin hpcと対になる科学計算向けcpuプラットフォーム。液冷ラックは2027年初頭に出荷予定。">
+<h4 class="entry-name">Vera HPC <span class="date">2026-11-16</span></h4>
+<p class="summary">Rubin HPCと対になる科学計算向けCPUプラットフォーム。液冷ラックは2027年初頭に出荷予定。</p>
+</article>
+<article class="entry" data-search="kyber galaxy spacexと共同設計した軌道上データセンター向け基盤。vera rubin nvl72を宇宙仕様に小型化したもの">
+<h4 class="entry-name">Kyber Galaxy <span class="date">2026-12-01</span></h4>
+<p class="summary">SpaceXと共同設計した軌道上データセンター向け基盤。Vera Rubin NVL72を宇宙仕様に小型化したもの</p>
+</article>
+</section>
+</section>
+<section class="card general-card">
+<header class="card-head" style="background:#475569"><h2>ローカルLLM（実行環境）</h2></header>
+<article class="entry" data-search="ollama 手元の pc でローカルllmを動かす定番ツール。モデルを入れてすぐ実行できる">
+<h4 class="entry-name">Ollama</h4>
+<p class="summary">手元の PC でローカルLLMを動かす定番ツール。モデルを入れてすぐ実行できる</p>
+</article>
+<article class="entry" data-search="lm studio 画面操作でモデルを探して動かせる、初心者向けの実行アプリ">
+<h4 class="entry-name">LM Studio</h4>
+<p class="summary">画面操作でモデルを探して動かせる、初心者向けの実行アプリ</p>
+</article>
+<article class="entry" data-search="llama.cpp 多くのツールの裏側で使われている、高速な推論エンジン">
+<h4 class="entry-name">llama.cpp</h4>
+<p class="summary">多くのツールの裏側で使われている、高速な推論エンジン</p>
+</article>
+<article class="entry" data-search="gguf ローカル実行用のモデルファイル形式。「〜.gguf」というファイルをよく見る">
+<h4 class="entry-name">GGUF</h4>
+<p class="summary">ローカル実行用のモデルファイル形式。「〜.gguf」というファイルをよく見る</p>
+</article>
+<article class="entry" data-search="deepinfer deepseekが本番運用する推論基盤の公開版。huawei ascend対応が追加され、nvidia以外のチップでも動かす流れを示す">
+<h4 class="entry-name">DeepInfer <span class="date">2026-12-01</span></h4>
+<p class="summary">DeepSeekが本番運用する推論基盤の公開版。Huawei Ascend対応が追加され、NVIDIA以外のチップでも動かす流れを示す</p>
+</article>
+</section>
+<section class="card general-card">
+<header class="card-head" style="background:#475569"><h2>用語集</h2></header>
+<article class="entry" data-search="トークン ai が文章を数える単位。料金も「読める量」もこれで数える 日本語は 1 文字 ≒ 1〜2 トークン程度。「コンテキスト 100 万トークン」は、一度に読める量の上限の話。">
+<h4 class="entry-name">トークン</h4>
+<p class="summary">AI が文章を数える単位。料金も「読める量」もこれで数える</p>
+<details class="more"><summary>くわしく</summary><p>日本語は 1 文字 ≒ 1〜2 トークン程度。「コンテキスト 100 万トークン」は、一度に読める量の上限の話。</p></details>
+</article>
+<article class="entry" data-search="推論（インファレンス） 学習済みのモデルが、実際に答えを出す処理のこと モデルを作る「学習」と、使う側の「推論」は別の工程。ニュースの「推論チップ」は答えを出す側のチップ。">
+<h4 class="entry-name">推論（インファレンス）</h4>
+<p class="summary">学習済みのモデルが、実際に答えを出す処理のこと</p>
+<details class="more"><summary>くわしく</summary><p>モデルを作る「学習」と、使う側の「推論」は別の工程。ニュースの「推論チップ」は答えを出す側のチップ。</p></details>
+</article>
+<article class="entry" data-search="コンテキストウィンドウ ai が一度に覚えていられる会話・文章の量 大きいほど長い資料を丸ごと渡せる。単位はトークン。">
+<h4 class="entry-name">コンテキストウィンドウ</h4>
+<p class="summary">AI が一度に覚えていられる会話・文章の量</p>
+<details class="more"><summary>くわしく</summary><p>大きいほど長い資料を丸ごと渡せる。単位はトークン。</p></details>
+</article>
+<article class="entry" data-search="パラメータ数（b） モデルの大きさの目安。b は billion＝10 億 「70b モデル」＝ 700 億パラメータ。大きいほど重く、動かすのにメモリが要る。">
+<h4 class="entry-name">パラメータ数（B）</h4>
+<p class="summary">モデルの大きさの目安。B は billion＝10 億</p>
+<details class="more"><summary>くわしく</summary><p>「70B モデル」＝ 700 億パラメータ。大きいほど重く、動かすのにメモリが要る。</p></details>
+</article>
+<article class="entry" data-search="量子化 モデルの数値を粗くして軽くする技術 「4bit 量子化」のように表す。軽くなる代わりに賢さが少し落ちる。ローカルllmの必須知識。">
+<h4 class="entry-name">量子化</h4>
+<p class="summary">モデルの数値を粗くして軽くする技術</p>
+<details class="more"><summary>くわしく</summary><p>「4bit 量子化」のように表す。軽くなる代わりに賢さが少し落ちる。ローカルLLMの必須知識。</p></details>
+</article>
+<article class="entry" data-search="エージェント 答えるだけでなく、自分で手順を考えて道具を使い、仕事を進める ai の使い方 この地図では「コーディング」と「常駐型」を分けて置いている。どちらもモデル（頭脳）の上に乗る仕組み。">
+<h4 class="entry-name">エージェント</h4>
+<p class="summary">答えるだけでなく、自分で手順を考えて道具を使い、仕事を進める AI の使い方</p>
+<details class="more"><summary>くわしく</summary><p>この地図では「コーディング」と「常駐型」を分けて置いている。どちらもモデル（頭脳）の上に乗る仕組み。</p></details>
+</article>
+<article class="entry" data-search="比較調査の頼み方（プロンプトの型） 他の ai エージェントに比較調査を頼むときの指示の型。時点固定・最新のみ・通称も探す・自己監査つき ①基準日を固定し「その時点で現行の情報だけ」と明示する ②対象会社と階層（モデル／チャット／コーディング／常駐型／画像・動画／ローカルllm／ハードウェア）を列挙する ③モデル欄は最新ラインナップのみ、格ごとに1項目、会社同士で格を揃える。過去世代は別カテゴリへ ④バージョンは省略しない（fable 5.2、opus 5.5 など正確な版まで） ⑤項目ごとに正式名と通称・愛称の両方を探す ⑥状態（正式提供／プレビュー／招待制／終了予定）と後継・改名先を必ず確認する ⑦出典は公式優先・2つ以上の情報源で照合・確認日つき。確認できないものは推測で埋めず「未確認」と明記し、名前の創作は厳禁 ⑧階層×会社で空のマスは「存在しないことを確認した」のか「未調査」なのかを区別して報告させる ⑨納品前に自己監査させ、低確信リストと除外リスト（理由つき）を必ず添えさせる。jules（終了予定を現行扱い）、nano banana（通称の取りこぼし）、gpt の世代混在、gemini 4 の取り違えは、全部この縛りがあれば防げた失敗。全文テンプレートは「ai指示に便利な用語集」にも保存済み。">
+<h4 class="entry-name">比較調査の頼み方（プロンプトの型）</h4>
+<p class="summary">他の AI エージェントに比較調査を頼むときの指示の型。時点固定・最新のみ・通称も探す・自己監査つき</p>
+<details class="more"><summary>くわしく</summary><p>①基準日を固定し「その時点で現行の情報だけ」と明示する ②対象会社と階層（モデル／チャット／コーディング／常駐型／画像・動画／ローカルLLM／ハードウェア）を列挙する ③モデル欄は最新ラインナップのみ、格ごとに1項目、会社同士で格を揃える。過去世代は別カテゴリへ ④バージョンは省略しない（Fable 5.2、Opus 5.5 など正確な版まで） ⑤項目ごとに正式名と通称・愛称の両方を探す ⑥状態（正式提供／プレビュー／招待制／終了予定）と後継・改名先を必ず確認する ⑦出典は公式優先・2つ以上の情報源で照合・確認日つき。確認できないものは推測で埋めず「未確認」と明記し、名前の創作は厳禁 ⑧階層×会社で空のマスは「存在しないことを確認した」のか「未調査」なのかを区別して報告させる ⑨納品前に自己監査させ、低確信リストと除外リスト（理由つき）を必ず添えさせる。Jules（終了予定を現行扱い）、Nano Banana（通称の取りこぼし）、GPT の世代混在、Gemini 4 の取り違えは、全部この縛りがあれば防げた失敗。全文テンプレートは「AI指示に便利な用語集」にも保存済み。</p></details>
+</article>
+<article class="entry" data-search="アプリケーション層（サービス提供側） 他社のモデルを使って、道具やサービスとして届ける側。kiro（aws）、旧 cursor（anysphere）など モデルそのものは作らず（または自社モデルに限定せず）、既存モデルを組み込んでエディタ・エージェント・業務サービスとして提供する層。英語では application layer、会社を指すなら ai アプリケーション企業／ai サービス事業者。価値はモデルではなく、ワークフロー・画面・連携・規約の作り込みにある。kiro は claude や gpt など複数社のモデルを選べるのが典型。cursor も他社モデルを選べる道具だったが、2026年に spacex（旧 xai）に買収され grok build へ改名したため、独立系アプリケーション企業からモデルベンダー傘下へ移った例。">
+<h4 class="entry-name">アプリケーション層（サービス提供側）</h4>
+<p class="summary">他社のモデルを使って、道具やサービスとして届ける側。Kiro（AWS）、旧 Cursor（Anysphere）など</p>
+<details class="more"><summary>くわしく</summary><p>モデルそのものは作らず（または自社モデルに限定せず）、既存モデルを組み込んでエディタ・エージェント・業務サービスとして提供する層。英語では application layer、会社を指すなら AI アプリケーション企業／AI サービス事業者。価値はモデルではなく、ワークフロー・画面・連携・規約の作り込みにある。Kiro は Claude や GPT など複数社のモデルを選べるのが典型。Cursor も他社モデルを選べる道具だったが、2026年に SpaceX（旧 xAI）に買収され Grok Build へ改名したため、独立系アプリケーション企業からモデルベンダー傘下へ移った例。</p></details>
+</article>
+<article class="entry" data-search="モデルベンダー 基盤モデル自体を作って提供する会社。openai、anthropic、google、meta、xai など 「ベンダー」は提供元のこと。モデルベンダーは gpt・claude・gemini・grok のような基盤モデル（頭脳）を作り、api や自社サービスで提供する側。対になる言葉が、他社のモデルを使ってサービスを作る「アプリケーション層／サービス提供側」。ただし境界は曖昧で、openai（chatgpt）や anthropic（claude code）のように両方をやる会社も多い。amazon は nova という自社モデルも持つが、kiro の中では他社モデルも選べる、という中間型。">
+<h4 class="entry-name">モデルベンダー</h4>
+<p class="summary">基盤モデル自体を作って提供する会社。OpenAI、Anthropic、Google、Meta、xAI など</p>
+<details class="more"><summary>くわしく</summary><p>「ベンダー」は提供元のこと。モデルベンダーは GPT・Claude・Gemini・Grok のような基盤モデル（頭脳）を作り、API や自社サービスで提供する側。対になる言葉が、他社のモデルを使ってサービスを作る「アプリケーション層／サービス提供側」。ただし境界は曖昧で、OpenAI（ChatGPT）や Anthropic（Claude Code）のように両方をやる会社も多い。Amazon は Nova という自社モデルも持つが、Kiro の中では他社モデルも選べる、という中間型。</p></details>
+</article>
+<article class="entry" data-search="判定モデル（decision model） 文章生成ではなく、分類・選択・採点を確率付きで高速に返す専用モデルの総称">
+<h4 class="entry-name">判定モデル（Decision Model） <span class="date">2026-12-12</span></h4>
+<p class="summary">文章生成ではなく、分類・選択・採点を確率付きで高速に返す専用モデルの総称</p>
+</article>
+<article class="entry" data-search="async tools（非同期ツール） 時間のかかるツールの完了を待たずにエージェントが別の仕事を進められる仕組み。claudeで一般提供が始まった">
+<h4 class="entry-name">async tools（非同期ツール） <span class="date">2026-12-09</span></h4>
+<p class="summary">時間のかかるツールの完了を待たずにエージェントが別の仕事を進められる仕組み。Claudeで一般提供が始まった</p>
+</article>
+</section>
+</main>
+<footer>
+<p>このページは 2026-12-17 時点の内容を静的HTMLとして書き出したスナップショットです。元のマップは別途更新され続けており、このリポジトリは再書き出しで更新されます。項目の「くわしく」を開くと詳細と名前の由来が読めます。</p>
+</footer>
+</div>
+<script>
+(function () {
+  var input = document.getElementById('q');
+  var count = document.getElementById('count');
+  var entries = Array.prototype.slice.call(document.querySelectorAll('.entry'));
+  function apply() {
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    entries.forEach(function (el) {
+      var hit = !q || el.getAttribute('data-search').indexOf(q) !== -1;
+      el.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    });
+    document.querySelectorAll('.layer').forEach(function (sec) {
+      var any = sec.querySelector('.entry:not(.hidden)');
+      sec.classList.toggle('hidden', !any);
+      if (q && any && sec.tagName === 'DETAILS') sec.open = true;
+    });
+    document.querySelectorAll('.card').forEach(function (card) {
+      var any = card.querySelector('.entry:not(.hidden)');
+      card.classList.toggle('hidden', !any);
+    });
+    count.textContent = q ? shown + ' 件が一致' : '';
+  }
+  input.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>
