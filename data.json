@@ -941,10 +941,10 @@
    "companyKey": "openai",
    "layer": "model",
    "name": "GPT-6.3 Astra",
-   "summary": "GPT系最上位の新版。音声と動画を直接理解し、ChatGPTとCodexで提供が始まった",
+   "summary": "GPT 系の最上位の格（2026年12月11日発表）。音声と動画を直接理解し、ChatGPT と Codex で提供が始まった",
    "detail": null,
    "originNote": null,
-   "tierLabel": null,
+   "tierLabel": "最上位",
    "tierRank": null,
    "announcedDate": "2026-12-11"
   },
@@ -1611,12 +1611,12 @@
   {
    "id": 72,
    "companyKey": "openai",
-   "layer": "model",
+   "layer": "past_model",
    "name": "GPT-6.2 Astra",
-   "summary": "GPT 系の最上位の格。常駐エージェント dots を動かすのもこの格",
+   "summary": "2026年11月の最上位。12月11日の GPT-6.3 Astra で前世代になった",
    "detail": null,
    "originNote": "Astra はラテン語で「星々」。OpenAI の格は天体系の名前で、上から Astra ＞ Sol ＞ Terra ＞ Luna",
-   "tierLabel": "最上位",
+   "tierLabel": "前世代",
    "tierRank": 40,
    "announcedDate": "2026-11-17"
   },
