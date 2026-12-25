@@ -1,6 +1,6 @@
 {
  "title": "AI全体マップ",
- "snapshotDate": "2026-12-25",
+ "snapshotDate": "2026-12-26",
  "companies": [
   {
    "blurb": "GPT の会社。ChatGPT と Codex もここ",
@@ -1991,6 +1991,18 @@
    "tierLabel": null,
    "tierRank": null,
    "announcedDate": "2026-12-02"
+  },
+  {
+   "id": 160,
+   "companyKey": "japan",
+   "layer": "model",
+   "name": "LLM-jp（国立情報学研究所）",
+   "summary": "事前学習から国産のオープンウェイトモデル。学習データまで公開する",
+   "detail": "国立情報学研究所（NII）の大規模言語モデル研究開発センターが開発。2026年12月25日に LLM-jp-4.2 の8Bモデル（約86億パラメータ、thinking型）を公開。事前学習は前版4.1と共通で、事後学習に強化学習を新規導入した結果、自社評価の総合スコア67.14で前世代の33Bモデル（65.16）を上回り、Qwen3.5-9Bとほぼ同水準。Apache 2.0で商用利用可、FP8／GGUF量子化版（Q4で約5.5GB、個人PCで動く）と学習データも公開。コンテキストは65,536トークン。32B-A3Bと33Bは順次公開予定。Sakana Namazu が海外モデル土台なのに対し、こちらは事前学習から国産なのが対照的。",
+   "originNote": "LLM-jp＝日本のLLM、というそのままの名前。研究機関主導の公開プロジェクト",
+   "tierLabel": null,
+   "tierRank": null,
+   "announcedDate": "2026-12-25"
   }
  ]
 }

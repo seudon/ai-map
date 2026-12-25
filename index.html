@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI全体マップ（2026-12-25 時点）</title>
-<meta name="description" content="AIニュースに出てくる名前が「どこの会社の・どの階層の・どの格のものか」を一目で分かるようにした、会社×階層の対応マップ。2026-12-25 時点のスナップショット。">
+<title>AI全体マップ（2026-12-26 時点）</title>
+<meta name="description" content="AIニュースに出てくる名前が「どこの会社の・どの階層の・どの格のものか」を一目で分かるようにした、会社×階層の対応マップ。2026-12-26 時点のスナップショット。">
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; background: #f6f7f9; color: #1f2937; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; line-height: 1.65; }
@@ -45,7 +45,7 @@ footer { color: #6b7280; font-size: .88rem; margin-top: 8px; }
 <header>
 <h1>AI全体マップ</h1>
 <p class="lead">AIニュースに出てくる名前が「どこの会社の・どの階層の・どの格のものか」を一目で分かるようにした、会社×階層の対応マップです。</p>
-<p class="meta">2026-12-25 時点のスナップショット ／ 13社・157項目</p>
+<p class="meta">2026-12-26 時点のスナップショット ／ 13社・158項目</p>
 </header>
 <div class="search">
 <input id="q" type="search" placeholder="名前・キーワードで絞り込む（例：Kiro、常駐、Nano Banana）" aria-label="検索">
@@ -805,6 +805,11 @@ footer { color: #6b7280; font-size: .88rem; margin-top: 8px; }
 <p class="summary">複数のモデルに作業を振り分ける「指揮者」役のオーケストレーションモデル</p>
 <details class="more"><summary>くわしく</summary><p>単体モデルではなく、公開・非公開・カスタムの複数モデルを束ねて、質問や作業に合うモデルへ振り分ける方式。2026年12月15日に v2 が出て API 料金は入力100万トークン $1・出力 $4.5。自社ベンチマークではコーディングで Codex + GPT-6.2 Sol を上回る解決率を安いタスク単価で出したと発表しているが、第三者検証はまだ限られる。Sakana の本命は単体モデルよりこの束ねる技術とコスト。</p><p class="origin"><span class="origin-label">由来</span>Fugu＝河豚。毒（リスク）を捌いて旨みを出す、という含みのある名前</p></details>
 </article>
+<article class="entry" data-search="llm-jp（国立情報学研究所） 事前学習から国産のオープンウェイトモデル。学習データまで公開する 国立情報学研究所（nii）の大規模言語モデル研究開発センターが開発。2026年12月25日に llm-jp-4.2 の8bモデル（約86億パラメータ、thinking型）を公開。事前学習は前版4.1と共通で、事後学習に強化学習を新規導入した結果、自社評価の総合スコア67.14で前世代の33bモデル（65.16）を上回り、qwen3.5-9bとほぼ同水準。apache 2.0で商用利用可、fp8／gguf量子化版（q4で約5.5gb、個人pcで動く）と学習データも公開。コンテキストは65,536トークン。32b-a3bと33bは順次公開予定。sakana namazu が海外モデル土台なのに対し、こちらは事前学習から国産なのが対照的。 llm-jp＝日本のllm、というそのままの名前。研究機関主導の公開プロジェクト">
+<h4 class="entry-name">LLM-jp（国立情報学研究所） <span class="date">2026-12-25</span></h4>
+<p class="summary">事前学習から国産のオープンウェイトモデル。学習データまで公開する</p>
+<details class="more"><summary>くわしく</summary><p>国立情報学研究所（NII）の大規模言語モデル研究開発センターが開発。2026年12月25日に LLM-jp-4.2 の8Bモデル（約86億パラメータ、thinking型）を公開。事前学習は前版4.1と共通で、事後学習に強化学習を新規導入した結果、自社評価の総合スコア67.14で前世代の33Bモデル（65.16）を上回り、Qwen3.5-9Bとほぼ同水準。Apache 2.0で商用利用可、FP8／GGUF量子化版（Q4で約5.5GB、個人PCで動く）と学習データも公開。コンテキストは65,536トークン。32B-A3Bと33Bは順次公開予定。Sakana Namazu が海外モデル土台なのに対し、こちらは事前学習から国産なのが対照的。</p><p class="origin"><span class="origin-label">由来</span>LLM-jp＝日本のLLM、というそのままの名前。研究機関主導の公開プロジェクト</p></details>
+</article>
 </section>
 <section class="layer">
 <h3 class="layer-band" style="background:#64748b">チャット</h3>
@@ -985,7 +990,7 @@ footer { color: #6b7280; font-size: .88rem; margin-top: 8px; }
 </section>
 </main>
 <footer>
-<p>このページは 2026-12-25 時点の内容を静的HTMLとして書き出したスナップショットです。元のマップは別途更新され続けており、このリポジトリは再書き出しで更新されます。項目の「くわしく」を開くと詳細と名前の由来が読めます。</p>
+<p>このページは 2026-12-26 時点の内容を静的HTMLとして書き出したスナップショットです。元のマップは別途更新され続けており、このリポジトリは再書き出しで更新されます。項目の「くわしく」を開くと詳細と名前の由来が読めます。</p>
 </footer>
 </div>
 <script>
