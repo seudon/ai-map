@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI全体マップ（2026-12-22 時点）</title>
-<meta name="description" content="AIニュースに出てくる名前が「どこの会社の・どの階層の・どの格のものか」を一目で分かるようにした、会社×階層の対応マップ。2026-12-22 時点のスナップショット。">
+<title>AI全体マップ（2026-12-25 時点）</title>
+<meta name="description" content="AIニュースに出てくる名前が「どこの会社の・どの階層の・どの格のものか」を一目で分かるようにした、会社×階層の対応マップ。2026-12-25 時点のスナップショット。">
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; background: #f6f7f9; color: #1f2937; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; line-height: 1.65; }
@@ -45,7 +45,7 @@ footer { color: #6b7280; font-size: .88rem; margin-top: 8px; }
 <header>
 <h1>AI全体マップ</h1>
 <p class="lead">AIニュースに出てくる名前が「どこの会社の・どの階層の・どの格のものか」を一目で分かるようにした、会社×階層の対応マップです。</p>
-<p class="meta">2026-12-22 時点のスナップショット ／ 13社・153項目</p>
+<p class="meta">2026-12-25 時点のスナップショット ／ 13社・157項目</p>
 </header>
 <div class="search">
 <input id="q" type="search" placeholder="名前・キーワードで絞り込む（例：Kiro、常駐、Nano Banana）" aria-label="検索">
@@ -795,6 +795,32 @@ footer { color: #6b7280; font-size: .88rem; margin-top: 8px; }
 <h4 class="entry-name">PLaMo 3 Translate <span class="date">2026-12-08</span></h4>
 <p class="summary">PFNの翻訳特化モデル。53言語対応の8B版が低価格APIとして提供開始された</p>
 </article>
+<article class="entry" data-search="sakana namazu sakana ai の日本語向けモデル。海外の公開モデルに日本向け事後学習をしたもの 2026年3月に試作版（α版）を公開。deepseek-v3.1-terminus・llama 3.1 405b・gpt-oss-120b などの公開モデルが土台で、ゼロから国産で作ったモデルではない。11月には300億パラメータの namazu small（継続事前学習から自社実施、オンプレ提供予定）。事前学習から自社の「sakana sawara」は発表予定で、本当の国産モデルはこれから。 namazu＝鯰。魚の名前が sakana ai の命名系列（fugu＝河豚、sawara＝鰆）">
+<h4 class="entry-name">Sakana Namazu <span class="date">2026-03-24</span></h4>
+<p class="summary">Sakana AI の日本語向けモデル。海外の公開モデルに日本向け事後学習をしたもの</p>
+<details class="more"><summary>くわしく</summary><p>2026年3月に試作版（α版）を公開。DeepSeek-V3.1-Terminus・Llama 3.1 405B・gpt-oss-120B などの公開モデルが土台で、ゼロから国産で作ったモデルではない。11月には300億パラメータの Namazu Small（継続事前学習から自社実施、オンプレ提供予定）。事前学習から自社の「Sakana Sawara」は発表予定で、本当の国産モデルはこれから。</p><p class="origin"><span class="origin-label">由来</span>Namazu＝鯰。魚の名前が Sakana AI の命名系列（Fugu＝河豚、Sawara＝鰆）</p></details>
+</article>
+<article class="entry" data-search="sakana fugu max 複数のモデルに作業を振り分ける「指揮者」役のオーケストレーションモデル 単体モデルではなく、公開・非公開・カスタムの複数モデルを束ねて、質問や作業に合うモデルへ振り分ける方式。2026年12月15日に v2 が出て api 料金は入力100万トークン $1・出力 $4.5。自社ベンチマークではコーディングで codex + gpt-6.2 sol を上回る解決率を安いタスク単価で出したと発表しているが、第三者検証はまだ限られる。sakana の本命は単体モデルよりこの束ねる技術とコスト。 fugu＝河豚。毒（リスク）を捌いて旨みを出す、という含みのある名前">
+<h4 class="entry-name">Sakana Fugu Max <span class="date">2026-08-13</span></h4>
+<p class="summary">複数のモデルに作業を振り分ける「指揮者」役のオーケストレーションモデル</p>
+<details class="more"><summary>くわしく</summary><p>単体モデルではなく、公開・非公開・カスタムの複数モデルを束ねて、質問や作業に合うモデルへ振り分ける方式。2026年12月15日に v2 が出て API 料金は入力100万トークン $1・出力 $4.5。自社ベンチマークではコーディングで Codex + GPT-6.2 Sol を上回る解決率を安いタスク単価で出したと発表しているが、第三者検証はまだ限られる。Sakana の本命は単体モデルよりこの束ねる技術とコスト。</p><p class="origin"><span class="origin-label">由来</span>Fugu＝河豚。毒（リスク）を捌いて旨みを出す、という含みのある名前</p></details>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#64748b">チャット</h3>
+<article class="entry" data-search="sakana chat／sakana aiアプリ sakana ai のチャットサービス。2026年12月2日にスマホアプリが出た web版は2026年3月公開。namazu と fugu max を選んで使え、web検索・コード実行・ファイル添付・メモリー機能がある。12月2日に ios／android の公式アプリが公開され、現在は無料（有料プランは今後提供予定）。">
+<h4 class="entry-name">Sakana Chat／Sakana AIアプリ <span class="date">2026-12-02</span></h4>
+<p class="summary">Sakana AI のチャットサービス。2026年12月2日にスマホアプリが出た</p>
+<details class="more"><summary>くわしく</summary><p>Web版は2026年3月公開。Namazu と Fugu Max を選んで使え、Web検索・コード実行・ファイル添付・メモリー機能がある。12月2日に iOS／Android の公式アプリが公開され、現在は無料（有料プランは今後提供予定）。</p></details>
+</article>
+</section>
+<section class="layer">
+<h3 class="layer-band" style="background:#64748b">コーディング</h3>
+<article class="entry" data-search="sakana code sakana ai のコーディングエージェント。核のエンジンがオープンソース 2026年12月15日公開。claude code／codex への対抗で、制御ループやツール群を含む核と cli が apache 2.0 で公開されている（macos／linux、windows は未対応）。使えるモデルは自社の fugu max と namazu のみで、gpt や claude、ローカルモデルは接続できない。">
+<h4 class="entry-name">Sakana Code <span class="date">2026-12-15</span></h4>
+<p class="summary">Sakana AI のコーディングエージェント。核のエンジンがオープンソース</p>
+<details class="more"><summary>くわしく</summary><p>2026年12月15日公開。Claude Code／Codex への対抗で、制御ループやツール群を含む核と CLI が Apache 2.0 で公開されている（macOS／Linux、Windows は未対応）。使えるモデルは自社の Fugu Max と Namazu のみで、GPT や Claude、ローカルモデルは接続できない。</p></details>
+</article>
 </section>
 <section class="layer">
 <h3 class="layer-band" style="background:#64748b">ローカルLLM（モデル）</h3>
@@ -959,7 +985,7 @@ footer { color: #6b7280; font-size: .88rem; margin-top: 8px; }
 </section>
 </main>
 <footer>
-<p>このページは 2026-12-22 時点の内容を静的HTMLとして書き出したスナップショットです。元のマップは別途更新され続けており、このリポジトリは再書き出しで更新されます。項目の「くわしく」を開くと詳細と名前の由来が読めます。</p>
+<p>このページは 2026-12-25 時点の内容を静的HTMLとして書き出したスナップショットです。元のマップは別途更新され続けており、このリポジトリは再書き出しで更新されます。項目の「くわしく」を開くと詳細と名前の由来が読めます。</p>
 </footer>
 </div>
 <script>

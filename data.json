@@ -1,6 +1,6 @@
 {
  "title": "AI全体マップ",
- "snapshotDate": "2026-12-22",
+ "snapshotDate": "2026-12-25",
  "companies": [
   {
    "blurb": "GPT の会社。ChatGPT と Codex もここ",
@@ -1943,6 +1943,54 @@
    "tierLabel": "前世代",
    "tierRank": null,
    "announcedDate": null
+  },
+  {
+   "id": 156,
+   "companyKey": "japan",
+   "layer": "coding",
+   "name": "Sakana Code",
+   "summary": "Sakana AI のコーディングエージェント。核のエンジンがオープンソース",
+   "detail": "2026年12月15日公開。Claude Code／Codex への対抗で、制御ループやツール群を含む核と CLI が Apache 2.0 で公開されている（macOS／Linux、Windows は未対応）。使えるモデルは自社の Fugu Max と Namazu のみで、GPT や Claude、ローカルモデルは接続できない。",
+   "originNote": null,
+   "tierLabel": null,
+   "tierRank": null,
+   "announcedDate": "2026-12-15"
+  },
+  {
+   "id": 157,
+   "companyKey": "japan",
+   "layer": "model",
+   "name": "Sakana Namazu",
+   "summary": "Sakana AI の日本語向けモデル。海外の公開モデルに日本向け事後学習をしたもの",
+   "detail": "2026年3月に試作版（α版）を公開。DeepSeek-V3.1-Terminus・Llama 3.1 405B・gpt-oss-120B などの公開モデルが土台で、ゼロから国産で作ったモデルではない。11月には300億パラメータの Namazu Small（継続事前学習から自社実施、オンプレ提供予定）。事前学習から自社の「Sakana Sawara」は発表予定で、本当の国産モデルはこれから。",
+   "originNote": "Namazu＝鯰。魚の名前が Sakana AI の命名系列（Fugu＝河豚、Sawara＝鰆）",
+   "tierLabel": null,
+   "tierRank": null,
+   "announcedDate": "2026-03-24"
+  },
+  {
+   "id": 158,
+   "companyKey": "japan",
+   "layer": "model",
+   "name": "Sakana Fugu Max",
+   "summary": "複数のモデルに作業を振り分ける「指揮者」役のオーケストレーションモデル",
+   "detail": "単体モデルではなく、公開・非公開・カスタムの複数モデルを束ねて、質問や作業に合うモデルへ振り分ける方式。2026年12月15日に v2 が出て API 料金は入力100万トークン $1・出力 $4.5。自社ベンチマークではコーディングで Codex + GPT-6.2 Sol を上回る解決率を安いタスク単価で出したと発表しているが、第三者検証はまだ限られる。Sakana の本命は単体モデルよりこの束ねる技術とコスト。",
+   "originNote": "Fugu＝河豚。毒（リスク）を捌いて旨みを出す、という含みのある名前",
+   "tierLabel": null,
+   "tierRank": null,
+   "announcedDate": "2026-08-13"
+  },
+  {
+   "id": 159,
+   "companyKey": "japan",
+   "layer": "chat",
+   "name": "Sakana Chat／Sakana AIアプリ",
+   "summary": "Sakana AI のチャットサービス。2026年12月2日にスマホアプリが出た",
+   "detail": "Web版は2026年3月公開。Namazu と Fugu Max を選んで使え、Web検索・コード実行・ファイル添付・メモリー機能がある。12月2日に iOS／Android の公式アプリが公開され、現在は無料（有料プランは今後提供予定）。",
+   "originNote": null,
+   "tierLabel": null,
+   "tierRank": null,
+   "announcedDate": "2026-12-02"
   }
  ]
 }
